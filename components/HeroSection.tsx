@@ -49,7 +49,7 @@ export function HeroSection() {
         {/* Waitlist Form */}
         <form
           action="#"
-          className="mx-auto mt-9 flex w-full max-w-md flex-col items-center justify-center gap-2 sm:flex-row"
+          className="animate-hero-rise mx-auto mt-9 flex w-full max-w-md flex-col items-center justify-center gap-2 sm:flex-row"
         >
           <label htmlFor="waitlist-email" className="sr-only">
             Email address
