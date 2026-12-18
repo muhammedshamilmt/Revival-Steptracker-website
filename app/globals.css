@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: dark;
+
+  /* Core Canvas & Foreground */
+  --background: #040714;
+  --foreground: #f8fafc;
+
+  /* Surfaces & Glass */
+  --surface: #0a1022;
+  --surface-card: #0d1428;
+  --surface-elevated: #121c38;
+  --surface-glass: rgba(14, 21, 46, 0.62);
+
+  /* Borders */
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-glow: rgba(59, 130, 246, 0.35);
+
+  /* Brand & Accents */
+  --primary: #1877ff;
+  --primary-hover: #2d85ff;
+  --primary-foreground: #ffffff;
+  --accent-cyan: #3b82f6;
+  --accent-indigo: #6366f1;
+  --accent-emerald: #10b981;
+
+  /* Text Hierarchy */
+  --muted: #94a3b8;
+  --muted-foreground: #64748b;
+
+  /* Scrollbar */
+  --scrollbar-track: #060a18;
+  --scrollbar-thumb: #1e293b;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-card: var(--surface-card);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent-cyan: var(--accent-cyan);
+  --color-accent-indigo: var(--accent-indigo);
+  --color-accent-emerald: var(--accent-emerald);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Atmospheric electric cobalt horizon glow */
+.hero-atmosphere {
+  background:
+    radial-gradient(
+      62% 42% at 50% 44%,
+      rgba(24, 119, 255, 0.45) 0%,
+      rgba(15, 76, 255, 0.2) 44%,
+      transparent 74%
+    ),
+    radial-gradient(
+      95% 55% at 50% 48%,
+      rgba(37, 99, 235, 0.22) 0%,
+      transparent 76%
+    );
+}
+
+.glass-pill {
+  background: var(--surface-glass);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.dashboard-frame {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 20, 42, 0.92) 0%,
+    rgba(7, 11, 24, 0.98) 100%
+  );
+  border: 1px solid rgba(96, 165, 250, 0.22);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
+    0 24px 80px -12px rgba(0, 0, 0, 0.85),
+    0 0 90px -20px rgba(24, 119, 255, 0.35);
+}
+
+@media (forced-colors: active) {
+  .glass-pill,
+  .dashboard-frame {
+    border: 1px solid CanvasText;
+  }
+}
