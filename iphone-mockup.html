@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iPhone Pro mockup</title>
+<meta name="claude:search" content="A detailed CSS-only iPhone Pro device mockup with a titanium frame, side buttons, plain black Dynamic Island and a blank screen. Click the Dynamic Island to expand it and pick a titanium finish. Similar to a Pro phone device frame for design presentations.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --page:#ece9e4; --ink:#2a2622; --muted:#6f685f; --chip:#fff; --chip-line:#d6d0c7;
+  --ti1:#8d8a85; --ti2:#c9c6c0; --ti3:#5b5955; --ti-dark:#2b2a28;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--page:#16140f;--ink:#efe9df;--muted:#a39a8c;--chip:#242019;--chip-line:#3a352b}
+}
+:root[data-theme="dark"]{--page:#16140f;--ink:#efe9df;--muted:#a39a8c;--chip:#242019;--chip-line:#3a352b}
+*{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:var(--page);color:var(--ink);
+  font-family:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:32px 16px}
+
+.finishes{display:flex;gap:10px}
+.finishes button{display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;
+  background:var(--chip);border:1px solid var(--chip-line);color:var(--ink);font:inherit;font-size:14px;cursor:pointer}
+.finishes button[aria-pressed="true"]{border-color:var(--ink)}
+.finishes button:focus-visible,.island:focus-visible{outline:3px solid #3b82f6;outline-offset:3px}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid rgba(0,0,0,.3)}
+
+/* scale wrapper keeps the phone fitting small screens */
+.stage{width:min(100%,440px);display:flex;justify-content:center}
+.phone{
+  --w:430px; --h:880px; --bezel:13px; --r:70px;
+  position:relative;width:var(--w);height:var(--h);flex:none;
+  transform-origin:top center;
+  --fa:#c9c6c0; --fb:#8d8a85; --fc:#5b5955;
+}
+@media (max-width:480px){.phone{transform:scale(calc((100vw - 32px)/430));margin-bottom:calc(880px*((100vw - 32px)/430) - 880px)}}
+
+/* side buttons */
+.btn{position:absolute;width:5px;border-radius:3px;
+  background:linear-gradient(90deg,var(--fc),var(--fa) 45%,var(--fb));
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.5),inset 0 -1px 1px rgba(0,0,0,.4)}
+.btn.l{left:-4px}.btn.r{right:-4px;background:linear-gradient(270deg,var(--fc),var(--fa) 45%,var(--fb))}
+.action{top:150px;height:34px}
+.volup{top:215px;height:62px}
+.voldn{top:292px;height:62px}
+.power{top:260px;height:98px}
+.camctl{top:560px;height:70px;width:4px;border-radius:2px;right:-3px;
+  background:linear-gradient(270deg,#222,#555 50%,#2d2d2d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+
+/* titanium frame */
+.frame{position:absolute;inset:0;border-radius:var(--r);
+  background:
+    linear-gradient(135deg,var(--fa) 0%,var(--fb) 18%,var(--fa) 38%,var(--fc) 62%,var(--fb) 82%,var(--fa) 100%);
+  box-shadow:
+    0 0 0 1px rgba(0,0,0,.55),
+    inset 0 0 0 1.5px rgba(255,255,255,.55),
+    inset 0 0 0 4px rgba(0,0,0,.18),
+    0 40px 80px -20px rgba(0,0,0,.55),
+    0 18px 30px -12px rgba(0,0,0,.4)}
+/* antenna bands */
+.band{position:absolute;height:5px;background:rgba(20,20,20,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.band.t1{top:92px;left:0;width:7px;border-radius:0 3px 3px 0}
+.band.t2{top:92px;right:0;width:7px;border-radius:3px 0 0 3px}
+.band.b1{bottom:92px;left:0;width:7px;border-radius:0 3px 3px 0}
+.band.b2{bottom:92px;right:0;width:7px;border-radius:3px 0 0 3px}
+
+/* black inner bezel */
+.bezel{position:absolute;inset:7px;border-radius:calc(var(--r) - 7px);background:#050505;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 0 0 1px rgba(0,0,0,.6)}
+
+/* screen */
+.screen{position:absolute;inset:calc(var(--bezel));border-radius:calc(var(--r) - var(--bezel));
+  background:#0a0a0b;overflow:hidden;isolation:isolate}
+.screen::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.03) 28%,transparent 29%,transparent 100%)}
+.screen::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 0 40px rgba(0,0,0,.6)}
+
+/* Dynamic Island */
+.island{position:absolute;top:11px;left:50%;z-index:5;transform:translateX(-50%);
+  width:126px;height:37px;border-radius:20px;background:#000;border:0;padding:0;cursor:pointer;
+  transition:width .45s cubic-bezier(.3,1.4,.5,1),height .45s cubic-bezier(.3,1.4,.5,1),border-radius .45s;
+  box-shadow:0 0 0 1px rgba(255,255,255,.04);overflow:hidden}
+.island.open{width:340px;height:84px;border-radius:42px}
+.island .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:#8c8c8c;font-size:13px;letter-spacing:.2px;opacity:0;transition:opacity .25s}
+.island.open .hint{opacity:1;transition-delay:.2s}
+
+/* speaker slit + mic dots at bottom for realism (shown on the frame edge) */
+.bottom{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:150px;height:6px;
+  display:flex;gap:4px;justify-content:center;align-items:flex-end}
+.bottom i{width:4px;height:4px;border-radius:50%;background:#1c1c1c;box-shadow:inset 0 1px 1px #000;margin-bottom:1px}
+
+.cap{font-size:14px;color:var(--muted);text-align:center;max-width:46ch;line-height:1.5;margin:0}
+</style>
+</head>
+<body>
+
+<div class="finishes" role="group" aria-label="Titanium finish">
+  <button data-f="natural" aria-pressed="true"><span class="dot" style="background:#c9c6c0"></span>Natural</button>
+  <button data-f="black" aria-pressed="false"><span class="dot" style="background:#3a3a3c"></span>Black</button>
+  <button data-f="blue" aria-pressed="false"><span class="dot" style="background:#6d7b8d"></span>Blue</button>
+  <button data-f="desert" aria-pressed="false"><span class="dot" style="background:#c1a07f"></span>Desert</button>
+</div>
+
+<div class="stage">
+  <div class="phone" id="phone">
+    <span class="btn l action"></span>
+    <span class="btn l volup"></span>
+    <span class="btn l voldn"></span>
+    <span class="btn r power"></span>
+    <span class="btn camctl"></span>
+
+    <div class="frame">
+      <span class="band t1"></span><span class="band t2"></span>
+      <span class="band b1"></span><span class="band b2"></span>
+      <div class="bottom"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="bezel"></div>
+
+    <div class="screen">
+      <button class="island" id="island" aria-expanded="false" aria-label="Dynamic Island">
+        <span class="hint">Dynamic Island</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<p class="cap">Click the Dynamic Island to expand it. The screen is left blank so you can place any design inside it.</p>
+
+<script>
+const phone=document.getElementById('phone');
+const island=document.getElementById('island');
+island.addEventListener('click',()=>{
+  const open=island.classList.toggle('open');
+  island.setAttribute('aria-expanded',open);
+});
+const finishes={
+  natural:['#c9c6c0','#8d8a85','#5b5955'],
+  black:['#5a5a5e','#3a3a3c','#1c1c1e'],
+  blue:['#9aa8bb','#6d7b8d','#3f4a59'],
+  desert:['#dcc3a3','#c1a07f','#8a6f55']
+};
+document.querySelectorAll('.finishes button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const [a,m,c]=finishes[b.dataset.f];
+    phone.style.setProperty('--fa',a);phone.style.setProperty('--fb',m);phone.style.setProperty('--fc',c);
+    document.querySelectorAll('.finishes button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  });
+});
+</script>
+</body>
+</html>

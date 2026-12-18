@@ -21,9 +21,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RevivalStep — One Platform to Manage Your Business Scale",
+  title: "RevivalStep — Walk Every Street in Prayer",
   description:
-    "Simplify financial operations with secure payments, real-time insights, and automated workflows built for modern businesses.",
+    "Track personal prayer walks with a private coverage map, follow daily Bible verses, and unite with church and city prayer groups worldwide.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <meta name="color-scheme" content="dark" />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground font-sans selection:bg-primary/30 selection:text-white">
+      <body className="min-h-full flex flex-col bg-black px-1 text-foreground font-sans selection:bg-primary/30 selection:text-white">
         {children}
       </body>
     </html>

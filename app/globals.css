@@ -4,26 +4,26 @@
   color-scheme: dark;
 
   /* Core Canvas & Foreground */
-  --background: #040714;
+  --background: #000000;
   --foreground: #f8fafc;
 
   /* Surfaces & Glass */
-  --surface: #0a1022;
-  --surface-card: #0d1428;
-  --surface-elevated: #121c38;
-  --surface-glass: rgba(14, 21, 46, 0.62);
+  --surface: #050714;
+  --surface-card: #080b1c;
+  --surface-elevated: #0d122b;
+  --surface-glass: rgba(8, 11, 28, 0.65);
 
   /* Borders */
   --border-subtle: rgba(255, 255, 255, 0.09);
   --border-strong: rgba(255, 255, 255, 0.16);
-  --border-glow: rgba(59, 130, 246, 0.35);
+  --border-glow: rgba(0, 21, 255, 0.45);
 
-  /* Brand & Accents */
-  --primary: #1877ff;
-  --primary-hover: #2d85ff;
+  /* Brand & Accents (from reference hex codes #0004FF & #0015FF) */
+  --primary: #0004ff;
+  --primary-hover: #0015ff;
   --primary-foreground: #ffffff;
-  --accent-cyan: #3b82f6;
-  --accent-indigo: #6366f1;
+  --accent-cyan: #0015ff;
+  --accent-indigo: #0004ff;
   --accent-emerald: #10b981;
 
   /* Text Hierarchy */
@@ -61,20 +61,38 @@ body {
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Atmospheric electric cobalt horizon glow */
+/* Pure black top fading into bottom-to-top #0004FF / #0015FF glow matching reference */
 .hero-atmosphere {
   background:
     radial-gradient(
-      62% 42% at 50% 44%,
-      rgba(24, 119, 255, 0.45) 0%,
-      rgba(15, 76, 255, 0.2) 44%,
-      transparent 74%
+      46% 52% at 6% 100%,
+      rgba(165, 180, 252, 0.72) 0%,
+      rgba(0, 21, 255, 0.68) 26%,
+      rgba(0, 4, 255, 0.32) 52%,
+      transparent 78%
     ),
     radial-gradient(
-      95% 55% at 50% 48%,
-      rgba(37, 99, 235, 0.22) 0%,
-      transparent 76%
-    );
+      46% 52% at 94% 100%,
+      rgba(165, 180, 252, 0.72) 0%,
+      rgba(0, 21, 255, 0.68) 26%,
+      rgba(0, 4, 255, 0.32) 52%,
+      transparent 78%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(0, 21, 255, 0.42) 0%,
+      rgba(0, 4, 255, 0.22) 24%,
+      rgba(0, 0, 0, 0) 56%
+    ),
+    #000000;
+}
+
+.eyebrow-line-left {
+  background: linear-gradient(90deg, transparent 0%, rgba(148, 163, 184, 0.55) 100%);
+}
+
+.eyebrow-line-right {
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0.55) 0%, transparent 100%);
 }
 
 .glass-pill {
@@ -84,22 +102,160 @@ body {
   -webkit-backdrop-filter: blur(18px);
 }
 
-.dashboard-frame {
+.stat-card-glass {
   background: linear-gradient(
-    180deg,
-    rgba(13, 20, 42, 0.92) 0%,
-    rgba(7, 11, 24, 0.98) 100%
+    145deg,
+    rgba(22, 24, 34, 0.96) 0%,
+    rgba(16, 17, 22, 0.98) 100%
   );
-  border: 1px solid rgba(96, 165, 250, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.11);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.04) inset,
-    0 24px 80px -12px rgba(0, 0, 0, 0.85),
-    0 0 90px -20px rgba(24, 119, 255, 0.35);
+    0 20px 50px -12px rgba(0, 0, 0, 0.9),
+    0 0 40px -16px rgba(0, 21, 255, 0.24);
+}
+
+.herobg-mask {
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.65) 14%, black 34%);
+  mask-image: linear-gradient(to top, transparent 0%, rgba(0, 0, 0, 0.65) 14%, black 34%);
+}
+
+.heading-spotlight {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.75) 24%,
+    #ffffff 50%,
+    rgba(255, 255, 255, 0.75) 76%,
+    rgba(255, 255, 255, 0.2) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  animation: marquee-right 40s linear infinite;
+}
+
+@keyframes hero-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(48px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-rise {
+  animation: hero-rise 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.animate-hero-rise-delayed {
+  animation: hero-rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee-left,
+  .animate-marquee-right,
+  .animate-hero-rise,
+  .animate-hero-rise-delayed {
+    animation: none;
+  }
+}
+
+/* Blue Titanium iPhone Pro Mockup (from iphone-mockup.html) */
+.iphone-blue-frame {
+  --fa: #8ea8cf;
+  --fb: #48648f;
+  --fc: #223047;
+  background: linear-gradient(
+    135deg,
+    var(--fa) 0%,
+    var(--fb) 18%,
+    var(--fa) 38%,
+    var(--fc) 62%,
+    var(--fb) 82%,
+    var(--fa) 100%
+  );
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.45),
+    inset 0 0 0 3px rgba(0, 0, 0, 0.22),
+    0 32px 64px -16px rgba(0, 0, 0, 0.75);
+}
+
+.iphone-blue-btn-l {
+  background: linear-gradient(90deg, #223047, #8ea8cf 45%, #48648f);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.45);
+}
+
+.iphone-blue-btn-r {
+  background: linear-gradient(270deg, #223047, #8ea8cf 45%, #48648f);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.45),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.45);
+}
+
+.iphone-screen-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(255, 255, 255, 0.03) 28%,
+    transparent 29%,
+    transparent 100%
+  );
+}
+
+.iphone-screen-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+    inset 0 0 32px rgba(0, 0, 0, 0.55);
 }
 
 @media (forced-colors: active) {
-  .glass-pill,
-  .dashboard-frame {
+  .glass-pill {
     border: 1px solid CanvasText;
+  }
+
+  .heading-spotlight {
+    background: none;
+    color: CanvasText;
   }
 }
