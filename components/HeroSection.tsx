@@ -74,7 +74,7 @@ export function HeroSection() {
       {/* Bottom-Centered Hero Image + Floating Side Stats Cards */}
       <div className="relative z-10 mx-auto mt-auto flex w-full max-w-6xl flex-col items-center px-2 pt-8">
         {/* Left Floating Pill: Guided prayer walk */}
-        <div className="pointer-events-none absolute top-24 left-6 z-20 hidden md:block lg:left-28">
+        <div className="animate-hero-rise-delayed pointer-events-none absolute top-24 left-6 z-20 hidden md:block lg:left-28">
           <div className="glass-pill inline-flex items-center gap-2 rounded-full border-white/15 bg-black/80 px-4 py-2 text-xs font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.75)]">
             <svg
               aria-hidden="true"
@@ -92,7 +92,7 @@ export function HeroSection() {
         </div>
 
         {/* Left Floating Stat Card */}
-        <div className="pointer-events-none absolute bottom-44 left-4 z-20 hidden md:block lg:left-24">
+        <div className="animate-hero-rise-delayed pointer-events-none absolute bottom-44 left-4 z-20 hidden md:block lg:left-24">
           <div className="stat-card-glass w-60 rounded-[28px] p-5 text-left">
             <div className="relative mb-4 h-11 w-11">
               <span
@@ -131,7 +131,7 @@ export function HeroSection() {
         </div>
 
         {/* Right Floating Stat Card */}
-        <div className="pointer-events-none absolute top-20 right-4 z-20 hidden md:block lg:right-24">
+        <div className="animate-hero-rise-delayed pointer-events-none absolute top-20 right-4 z-20 hidden md:block lg:right-24">
           <div className="stat-card-glass w-60 rounded-[28px] p-5 text-left">
             <div className="relative mb-4 h-11 w-11">
               <span
@@ -166,7 +166,7 @@ export function HeroSection() {
         </div>
 
         {/* Right Floating Pill: Track effectively */}
-        <div className="pointer-events-none absolute right-6 bottom-40 z-20 hidden md:block lg:right-28">
+        <div className="animate-hero-rise-delayed pointer-events-none absolute right-6 bottom-40 z-20 hidden md:block lg:right-28">
           <div className="glass-pill inline-flex items-center gap-2 rounded-full border-white/15 bg-black/80 px-4 py-2 text-xs font-medium text-white shadow-[0_12px_32px_rgba(0,0,0,0.75)]">
             <svg
               aria-hidden="true"
