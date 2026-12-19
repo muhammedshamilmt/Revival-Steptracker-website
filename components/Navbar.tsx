@@ -4,10 +4,10 @@ import Image from "next/image";
 import { useState } from "react";
 
 const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "About", href: "#about" },
-  { label: "Features", href: "#features" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Home", href: "/#home" },
+  { label: "About", href: "/#about" },
+  { label: "Features", href: "/#features" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 function MetaballBridge() {
@@ -34,7 +34,7 @@ export function Navbar() {
       >
         {/* 1. Left Circular Logo Pill (no outline, real logo.png) */}
         <a
-          href="#home"
+          href="/#home"
           aria-label="RevivalStep Home"
           className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#121216] p-2 shadow-[0_12px_36px_-8px_rgba(0,0,0,0.9)] transition-transform hover:scale-[1.03]"
         >
@@ -77,7 +77,7 @@ export function Navbar() {
 
         {/* 3. Right Action Pill (larger, no outline) */}
         <a
-          href="#cta"
+          href="/#cta"
           className="relative z-10 flex h-14 items-center rounded-full bg-[#121216] p-1.5 shadow-[0_12px_36px_-8px_rgba(0,0,0,0.9)]"
         >
           <span className="flex h-full items-center rounded-full bg-[#0015ff] px-7 text-sm font-medium whitespace-nowrap text-white shadow-[0_0_24px_-4px_rgba(0,21,255,0.75)] transition-colors hover:bg-[#0004ff]">
@@ -144,7 +144,7 @@ export function Navbar() {
           </div>
 
           <a
-            href="#cta"
+            href="/#cta"
             onClick={() => setMobileOpen(false)}
             className="mt-2.5 flex w-full items-center justify-center rounded-2xl bg-[#0015ff] py-3 text-sm font-medium text-white shadow-[0_0_24px_-4px_rgba(0,21,255,0.75)] transition-colors hover:bg-[#0004ff]"
           >

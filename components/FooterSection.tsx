@@ -5,18 +5,19 @@ import { useRef, useState } from "react";
 import { NewsletterForm } from "@/components/NewsletterForm";
 
 const NAV_LINKS = [
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Features", href: "#features" },
-  { label: "Inside App", href: "#screens" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "FAQ", href: "#faq" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Features", href: "/#features" },
+  { label: "Inside App", href: "/#screens" },
+  { label: "Testimonials", href: "/#testimonials" },
+  { label: "FAQ", href: "/#faq" },
 ];
 
 const COMPANY_LINKS = [
-  { label: "About", href: "#about" },
-  { label: "Community", href: "#community" },
-  { label: "Terms and Condition", href: "#terms" },
-  { label: "Privacy Policy", href: "#privacy" },
+  { label: "About", href: "/#about" },
+  { label: "Community", href: "/#community" },
+  { label: "Terms and Conditions", href: "/terms" },
+  { label: "Privacy Policy", href: "/privacy" },
+  { label: "Return & Refund Policy", href: "/return-policy" },
 ];
 
 export function FooterSection() {
