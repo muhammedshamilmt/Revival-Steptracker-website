@@ -149,6 +149,15 @@ export function ScreenMarqueeSection() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-y-0 right-0 z-30 w-16 bg-gradient-to-l from-black via-black/80 to-transparent sm:w-36"
         />
+        {/* Mobile Top & Bottom Edge Gradients */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 z-30 h-14 bg-gradient-to-b from-black via-black/60 to-transparent sm:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-30 h-20 bg-gradient-to-t from-black via-black/75 to-transparent sm:hidden"
+        />
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import { TextReveal } from "@/components/TextReveal";
 
 export function CtaSection() {
@@ -26,28 +27,7 @@ export function CtaSection() {
           </TextReveal>
 
           {/* Waitlist UI */}
-          <form
-            action="#"
-            className="mt-8 flex w-full max-w-md flex-col items-center gap-2.5 sm:flex-row"
-          >
-            <label htmlFor="cta-waitlist-email" className="sr-only">
-              Email address
-            </label>
-            <input
-              id="cta-waitlist-email"
-              type="email"
-              required
-              autoComplete="email"
-              placeholder="Enter your email"
-              className="w-full flex-1 rounded-full border border-white/10 bg-[#08080b] px-5 py-3 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#0015ff] focus:outline-none sm:w-auto"
-            />
-            <button
-              type="submit"
-              className="w-full shrink-0 cursor-pointer rounded-full bg-[#0015ff] px-6 py-3 text-sm font-medium text-white shadow-[0_0_32px_-2px_rgba(0,21,255,0.75)] transition-all hover:bg-[#0004ff] active:scale-[0.98] sm:w-auto"
-            >
-              Join waitlist
-            </button>
-          </form>
+          <NewsletterForm variant="cta" />
         </div>
 
         {/* Right Model Image (rises above top card edge & fades at bottom) */}

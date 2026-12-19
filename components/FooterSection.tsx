@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { NewsletterForm } from "@/components/NewsletterForm";
 
 const NAV_LINKS = [
   { label: "How it works", href: "#how-it-works" },
@@ -191,27 +192,7 @@ export function FooterSection() {
                 Stay ahead with RevivalStep.
               </p>
 
-              <form
-                action="#"
-                className="mt-3 flex items-center rounded-full bg-[#07070a] p-1 pl-3.5 focus-within:border-[#0015ff]"
-              >
-                <label htmlFor="footer-email" className="sr-only">
-                  Email address
-                </label>
-                <input
-                  id="footer-email"
-                  type="email"
-                  required
-                  placeholder="Enter email address"
-                  className="min-w-0 flex-1 bg-transparent text-xs text-white placeholder:text-zinc-500 focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  className="shrink-0 cursor-pointer rounded-full bg-[#0015ff] px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0004ff]"
-                >
-                  Subscribe
-                </button>
-              </form>
+              <NewsletterForm variant="footer" />
             </div>
           </div>
         </div>

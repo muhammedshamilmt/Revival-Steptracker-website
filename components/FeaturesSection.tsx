@@ -150,8 +150,8 @@ export function FeaturesSection() {
           />
         </div>
 
-        {/* Center Phone Mockup (bottom cropped by section overflow-hidden) */}
-        <div className="relative mx-auto -mb-24 flex w-full max-w-[380px] justify-center pt-2 sm:-mb-28 sm:max-w-[420px] lg:-mb-32 lg:max-w-[440px]">
+        {/* Center Phone Mockup (bottom cropped by section overflow-hidden on desktop) */}
+        <div className="relative mx-auto mb-8 flex w-full max-w-[380px] justify-center pt-2 sm:max-w-[420px] lg:-mb-32 lg:max-w-[440px]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-6 top-12 bottom-12 rounded-full bg-[#0015ff]/20 blur-3xl"

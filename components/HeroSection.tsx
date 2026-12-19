@@ -1,9 +1,10 @@
 import Image from "next/image";
+import { NewsletterForm } from "@/components/NewsletterForm";
 import { TextReveal } from "@/components/TextReveal";
 
 export function HeroSection() {
   return (
-    <section className="hero-atmosphere relative flex min-h-[960px] w-full flex-col overflow-hidden rounded-b-[36px] border-b border-white/10 pt-24 sm:min-h-[1080px] sm:rounded-b-[48px] sm:pt-28 lg:min-h-[1140px]">
+    <section className="hero-atmosphere relative flex w-full flex-col overflow-hidden rounded-b-[36px] border-b border-white/10 pt-24 sm:min-h-[1080px] sm:rounded-b-[48px] sm:pt-28 lg:min-h-[1140px]">
 
       {/* Hero Content */}
       <div
@@ -47,28 +48,7 @@ export function HeroSection() {
         </TextReveal>
 
         {/* Waitlist Form */}
-        <form
-          action="#"
-          className="animate-hero-rise mx-auto mt-9 flex w-full max-w-md flex-col items-center justify-center gap-2 sm:flex-row"
-        >
-          <label htmlFor="waitlist-email" className="sr-only">
-            Email address
-          </label>
-          <input
-            id="waitlist-email"
-            type="email"
-            required
-            autoComplete="email"
-            placeholder="Enter your email"
-            className="w-full flex-1 rounded-full border border-white/10 bg-[#0d0d10] px-5 py-2.5 text-sm text-white placeholder:text-zinc-400 transition-colors focus:border-[#0015ff] focus:outline-none sm:w-auto"
-          />
-          <button
-            type="submit"
-            className="w-full shrink-0 cursor-pointer rounded-full bg-[#0015ff] px-6 py-2.5 text-sm font-medium text-white  transition-all  active:scale-[0.98] sm:w-auto"
-          >
-            Join waitlist
-          </button>
-        </form>
+        <NewsletterForm variant="hero" />
       </div>
 
       {/* Bottom-Centered Hero Image + Floating Side Stats Cards */}
@@ -198,7 +178,7 @@ export function HeroSection() {
           width={1536}
           height={1024}
           priority
-          className="herobg-mask animate-hero-rise h-auto w-full max-w-[820px] object-contain drop-shadow-[0_24px_70px_rgba(0,21,255,0.45)] sm:max-w-[960px] lg:max-w-[1080px]"
+          className="herobg-mask animate-hero-rise h-auto w-full max-w-[820px] origin-bottom scale-[1.16] object-contain drop-shadow-[0_24px_70px_rgba(0,21,255,0.45)] sm:max-w-[960px] sm:scale-100 lg:max-w-[1080px]"
         />
       </div>
     </section>
