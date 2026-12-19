@@ -37,7 +37,7 @@ export default function Home() {
         {/* 8. Community Walk Atmosphere */}
         {/* <WalkMarqueeSection /> */}
 
-        <TestimonialsSection />
+        {/* <TestimonialsSection /> */}
         {/* 10. Objection Handling */}
         <FaqSection />
         {/* 11. Final Conversion */}
