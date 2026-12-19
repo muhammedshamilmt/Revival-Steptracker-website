@@ -238,7 +238,7 @@ export function FooterSection() {
           aria-hidden="true"
           className="font-display text-[16.5vw] font-semibold tracking-[-0.04em] leading-[1.02] text-white/[0.045] sm:text-[15.5vw]"
         >
-          RevivalStep
+          RevivalSteps
         </p>
 
         {/* Cursor-Lit Gradient Overlay (dimmed) */}
@@ -251,7 +251,7 @@ export function FooterSection() {
             opacity: cursor.active ? 0.55 : 0,
           }}
         >
-          RevivalStep
+          RevivalSteps
         </p>
       </div>
     </footer>

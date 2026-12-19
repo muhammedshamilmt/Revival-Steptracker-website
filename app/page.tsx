@@ -35,7 +35,7 @@ export default function Home() {
         {/* 7. 3-Step Onboarding */}
         <HowItWorksSection />
         {/* 8. Community Walk Atmosphere */}
-        <WalkMarqueeSection />
+        {/* <WalkMarqueeSection /> */}
 
         <TestimonialsSection />
         {/* 10. Objection Handling */}
