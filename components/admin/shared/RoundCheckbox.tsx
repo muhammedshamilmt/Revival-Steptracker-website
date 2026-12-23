@@ -22,7 +22,7 @@ export function RoundCheckbox({
       onClick={onChange}
       className={`flex h-4 w-4 shrink-0 cursor-pointer items-center justify-center rounded-full transition ${
         checked
-          ? "bg-[#0015ff] text-white"
+          ? "bg-[#1e1e26] text-white"
           : "bg-[#1a1a22] text-transparent hover:bg-[#242430]"
       }`}
     >

@@ -13,7 +13,6 @@ import {
   User,
 } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
-import { AttendanceForecastSection } from "@/components/admin/attendance/AttendanceForecastSection";
 import {
   AttendanceSegmentsCard,
   type AttendanceStatus,
@@ -133,7 +132,7 @@ const STATUS_BADGE: Record<
   },
   excused: {
     label: "Excused",
-    pillClass: "bg-[#0015ff]/20 text-blue-300",
+    pillClass: "bg-[#1a1a24] text-blue-300",
   },
   absent: {
     label: "Absent",
@@ -149,7 +148,7 @@ const OVERRIDE_OPTIONS: {
 }[] = [
   { status: "present", short: "P", label: "Present", activeClass: "bg-emerald-600 text-white" },
   { status: "late", short: "L", label: "Late", activeClass: "bg-amber-600 text-white" },
-  { status: "excused", short: "E", label: "Excused", activeClass: "bg-[#0015ff] text-white" },
+  { status: "excused", short: "E", label: "Excused", activeClass: "bg-[#1e1e26] text-white" },
   { status: "absent", short: "A", label: "Absent", activeClass: "bg-rose-600 text-white" },
 ];
 
@@ -172,7 +171,7 @@ export default function AdminAttendancePage() {
 
   const groupBreakdown = useMemo<GroupBreakdownItem[]>(() => {
     const groups = Array.from(new Set(roster.map((r) => r.churchGroup)));
-    const dots = ["bg-emerald-500", "bg-[#0015ff]", "bg-amber-500", "bg-blue-400"];
+    const dots = ["bg-emerald-500", "bg-[#1e1e26]", "bg-amber-500", "bg-blue-400"];
     return groups.map((g, idx) => {
       const rows = roster.filter((r) => r.churchGroup === g);
       const att = rows.filter(
@@ -316,10 +315,7 @@ export default function AdminAttendancePage() {
         />
       </section>
 
-      {/* Row 2: 72x11 Dot-Matrix Forecast */}
-      <AttendanceForecastSection title="Event Attendance & Participation Forecast" />
-
-      {/* Row 3: Samajam Quick-Review Attendance Sheet */}
+      {/* Row 2: Samajam Quick-Review Attendance Sheet */}
       <section className="mt-6 overflow-hidden rounded-[24px] bg-[#101013]">
         <div className="flex flex-wrap items-center justify-between gap-3 bg-[#0c0c10] px-5 py-3 sm:px-7">
           <div className="flex flex-wrap items-center gap-1.5 text-xs text-zinc-400">
@@ -405,7 +401,7 @@ export default function AdminAttendancePage() {
           </div>
 
           {selectedIds.length > 0 && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#0015ff]/15 px-4 py-2 text-xs">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#16161c] px-4 py-2 text-xs">
               <span className="font-semibold text-blue-200 tabular-nums">
                 {selectedIds.length} walker(s) selected
               </span>
@@ -479,7 +475,7 @@ export default function AdminAttendancePage() {
                       key={row.id}
                       className={`transition hover:bg-white/[0.04] ${
                         checked
-                          ? "bg-[#0015ff]/10"
+                          ? "bg-[#181822]"
                           : idx % 2 === 1
                             ? "bg-white/[0.015]"
                             : ""

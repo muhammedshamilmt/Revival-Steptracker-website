@@ -62,7 +62,7 @@ const INITIAL_HOLIDAYS: DemoHoliday[] = [
 ];
 
 const INITIAL_GROUPS = [
-  { id: "grace-city", name: "Grace City Church (London)", dotClass: "bg-[#0015ff]" },
+  { id: "grace-city", name: "Grace City Church (London)", dotClass: "bg-[#1e1e26]" },
   { id: "new-hope", name: "New Hope Fellowship (Kochi)", dotClass: "bg-emerald-500" },
   { id: "hill-country", name: "Hill Country Chapel (Austin)", dotClass: "bg-amber-500" },
   { id: "mitte", name: "Mitte Prayer Network (Berlin)", dotClass: "bg-blue-400" },
@@ -85,7 +85,7 @@ function ToggleSwitch({
       aria-label={ariaLabel}
       onClick={onChange}
       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full p-0.5 transition-colors focus:outline-none ${
-        checked ? "bg-[#0015ff]" : "bg-[#1e1e28]"
+        checked ? "bg-[#1e1e26]" : "bg-[#1e1e28]"
       }`}
     >
       <span
@@ -244,7 +244,7 @@ export default function AdminSettingsPage() {
                     {orgName}
                   </span>
                   <BadgeCheck
-                    className="h-5 w-5 fill-[#0015ff] text-white"
+                    className="h-5 w-5 fill-[#0015ff] text-[#101013]"
                     aria-label="Verified Admin"
                   />
                 </div>
@@ -279,7 +279,7 @@ export default function AdminSettingsPage() {
               <button
                 type="button"
                 onClick={handleSave}
-                className="cursor-pointer rounded-xl bg-[#0015ff] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#0004ff]"
+                className="cursor-pointer rounded-xl bg-[#1e1e26] px-4 py-2 text-xs font-medium text-white transition hover:bg-[#282834]"
               >
                 Save changes
               </button>
@@ -314,7 +314,7 @@ export default function AdminSettingsPage() {
                     onClick={() => setActiveTab(tab.id)}
                     className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-medium transition ${
                       isActive
-                        ? "bg-[#0015ff] font-semibold text-white"
+                        ? "bg-[#1e1e26] font-semibold text-white"
                         : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
                     }`}
                   >
@@ -337,7 +337,7 @@ export default function AdminSettingsPage() {
           </div>
 
           {/* Contextual Callout Banner */}
-          <div className="mt-2 flex flex-col gap-3 rounded-2xl bg-[#0015ff]/12 px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-2 flex flex-col gap-3 rounded-2xl bg-[#14141b] px-5 py-3.5 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-sm font-semibold text-white">
                 Active Pilot Goal: {Number(dailyStepGoal).toLocaleString()} steps/day · Routes Private
@@ -356,7 +356,7 @@ export default function AdminSettingsPage() {
               </button>
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-[#0015ff] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#0004ff]"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[#1e1e26] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#282834]"
               >
                 Open Overview
                 <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -473,7 +473,7 @@ export default function AdminSettingsPage() {
                       }}
                       className={`flex cursor-pointer flex-col items-center justify-center rounded-2xl px-6 py-6 text-center transition ${
                         isDragging
-                          ? "bg-[#0015ff]/15"
+                          ? "bg-[#16161c]"
                           : "bg-[#14141a] hover:bg-[#191922]"
                       }`}
                     >
@@ -520,7 +520,7 @@ export default function AdminSettingsPage() {
                           <span className="text-sm font-medium text-white">
                             Enforce private GPS routes
                           </span>
-                          <span className="rounded-md bg-[#0015ff]/20 px-2 py-0.5 text-[11px] font-semibold text-blue-300">
+                          <span className="rounded-md bg-[#1a1a24] px-2 py-0.5 text-[11px] font-semibold text-blue-300">
                             Required
                           </span>
                         </div>
@@ -659,7 +659,7 @@ export default function AdminSettingsPage() {
                             key={idx}
                             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ${
                               slot.isGroup
-                                ? "bg-[#0015ff]/20 text-blue-200"
+                                ? "bg-[#1a1a24] text-blue-200"
                                 : "bg-[#08080b] text-zinc-300"
                             }`}
                           >
@@ -776,7 +776,7 @@ export default function AdminSettingsPage() {
                     />
                     <button
                       type="submit"
-                      className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-xl bg-[#0015ff] px-3 py-2 text-xs font-medium text-white hover:bg-[#0004ff] sm:col-span-3"
+                      className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-xl bg-[#1e1e26] px-3 py-2 text-xs font-medium text-white hover:bg-[#282834] sm:col-span-3"
                     >
                       <Plus className="h-3.5 w-3.5" />
                       Add
@@ -850,7 +850,7 @@ export default function AdminSettingsPage() {
                       />
                       <button
                         type="submit"
-                        className="cursor-pointer rounded-xl bg-[#0015ff] px-4 py-2 text-xs font-medium text-white hover:bg-[#0004ff]"
+                        className="cursor-pointer rounded-xl bg-[#1e1e26] px-4 py-2 text-xs font-medium text-white hover:bg-[#282834]"
                       >
                         Add Role
                       </button>
@@ -910,7 +910,7 @@ export default function AdminSettingsPage() {
                       />
                       <button
                         type="submit"
-                        className="cursor-pointer rounded-xl bg-[#0015ff] px-4 py-2 text-xs font-medium text-white hover:bg-[#0004ff]"
+                        className="cursor-pointer rounded-xl bg-[#1e1e26] px-4 py-2 text-xs font-medium text-white hover:bg-[#282834]"
                       >
                         Add Topic
                       </button>
@@ -993,7 +993,7 @@ export default function AdminSettingsPage() {
                       />
                       <button
                         type="submit"
-                        className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-xl bg-[#0015ff] px-3 py-2 text-xs font-medium text-white hover:bg-[#0004ff] sm:col-span-3"
+                        className="inline-flex cursor-pointer items-center justify-center gap-1 rounded-xl bg-[#1e1e26] px-3 py-2 text-xs font-medium text-white hover:bg-[#282834] sm:col-span-3"
                       >
                         <Plus className="h-3.5 w-3.5" />
                         Add
@@ -1014,7 +1014,7 @@ export default function AdminSettingsPage() {
                               {acc.email} · {acc.role}
                             </p>
                           </div>
-                          <span className="rounded-full bg-[#0015ff]/20 px-2.5 py-0.5 text-[10px] font-medium text-blue-300">
+                          <span className="rounded-full bg-[#1a1a24] px-2.5 py-0.5 text-[10px] font-medium text-blue-300">
                             {acc.twoFactor ? "2FA On" : "2FA Optional"}
                           </span>
                         </div>

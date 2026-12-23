@@ -150,7 +150,7 @@ export default function AdminOverviewPage() {
             </Link>
             <Link
               href="/admin/subscribers"
-              className="inline-flex items-center gap-2 rounded-full bg-[#0015ff] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#0004ff]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1e1e26] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#282834]"
             >
               <PlusCircle className="h-4 w-4" aria-hidden="true" />
               View Subscribers
@@ -214,7 +214,7 @@ export default function AdminOverviewPage() {
                 <h3 className="text-sm font-medium leading-snug text-zinc-300">
                   {stat.label}
                 </h3>
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#0015ff]/15 text-blue-400">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#16161c] text-blue-400">
                   {idx === 0 ? (
                     <Users className="h-4 w-4" />
                   ) : idx === 1 ? (
@@ -322,7 +322,7 @@ export default function AdminOverviewPage() {
                     style={{ left: `${clampedLeftPct}%` }}
                   >
                     <div className="relative rounded-2xl bg-[#181822] px-4 py-2.5 text-center text-white shadow-[0_16px_40px_rgba(0,0,0,0.85)]">
-                      <span className="inline-block rounded-full bg-[#0015ff] px-2.5 py-0.5 text-[10px] font-semibold text-white tabular-nums">
+                      <span className="inline-block rounded-full bg-[#1e1e26] px-2.5 py-0.5 text-[10px] font-semibold text-white tabular-nums">
                         {activeBar.pct}% Active
                       </span>
                       <p className="mt-1 whitespace-nowrap text-sm font-semibold tabular-nums">
@@ -381,7 +381,7 @@ export default function AdminOverviewPage() {
                         <span
                           className={`w-[3px] rounded-full transition-all duration-150 ${
                             isCenter
-                              ? "bg-[#0015ff]"
+                              ? "bg-[#1e1e26]"
                               : isFlank
                                 ? "bg-blue-400/75"
                                 : "bg-zinc-700 group-hover:bg-zinc-500"
@@ -422,7 +422,7 @@ export default function AdminOverviewPage() {
             </div>
             <Link
               href="/admin/attendance"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#0015ff] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0004ff]"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1e1e26] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#282834]"
             >
               Open Attendance
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -459,7 +459,7 @@ export default function AdminOverviewPage() {
                         evt.status === "Published"
                           ? "bg-emerald-500/15 text-emerald-300"
                           : evt.status === "Pilot"
-                            ? "bg-[#0015ff]/20 text-blue-300"
+                            ? "bg-[#1a1a24] text-blue-300"
                             : "bg-zinc-800 text-zinc-300"
                       }`}
                     >
@@ -477,7 +477,7 @@ export default function AdminOverviewPage() {
                     <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                       <div
                         style={{ width: `${pct}%` }}
-                        className="h-full rounded-full bg-[#0015ff]"
+                        className="h-full rounded-full bg-[#1e1e26]"
                       />
                     </div>
                   </div>
@@ -499,7 +499,7 @@ export default function AdminOverviewPage() {
                   4 / 6 pilot milestones completed
                 </p>
               </div>
-              <span className="rounded-full bg-[#0015ff]/20 px-2.5 py-1 text-[11px] font-medium text-blue-300 tabular-nums">
+              <span className="rounded-full bg-[#1a1a24] px-2.5 py-1 text-[11px] font-medium text-blue-300 tabular-nums">
                 +14.2%
               </span>
             </div>

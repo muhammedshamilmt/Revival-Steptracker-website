@@ -5,7 +5,6 @@ import { useMemo, useState } from "react";
 import {
   ArrowRight,
   BadgeCheck,
-  Bot,
   Check,
   Copy,
   Lock,
@@ -16,27 +15,33 @@ import {
   Sparkles,
 } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
-import {
-  MCP_REQUEST_LOGS,
-  MCP_TOKENS,
-  type McpTokenRecord,
-} from "@/lib/admin-demo-data";
 import { MCP_ENDPOINT, MCP_PROVIDERS } from "@/lib/mcp-demo-data";
 
 const MARQUEE_CLIENTS = [
-  { name: "Antigravity", initials: "AG", badge: "bg-[#0015ff] text-white" },
-  { name: "Cursor", initials: "CR", badge: "bg-emerald-500/20 text-emerald-300" },
-  { name: "Claude", initials: "CL", badge: "bg-amber-500/20 text-amber-300" },
-  { name: "Gemini", initials: "GM", badge: "bg-blue-500/20 text-blue-300" },
-  { name: "ChatGPT", initials: "OA", badge: "bg-zinc-700 text-white" },
-  { name: "Kimi", initials: "KM", badge: "bg-indigo-500/25 text-indigo-200" },
-  { name: "Codex", initials: "CX", badge: "bg-cyan-500/20 text-cyan-300" },
+  { name: "Antigravity", src: "/icons/google-antigravity-icon.png", invert: false },
+  { name: "Cursor", src: "/icons/cursor-ai-code-icon.png", invert: false },
+  { name: "Claude", src: "/icons/claude-ai-icon.svg", invert: false },
+  { name: "Gemini", src: "/icons/google-gemini-icon.svg", invert: false },
+  { name: "ChatGPT", src: "/icons/chatgpt-icon.svg", invert: true },
+  { name: "Kimi", src: "/icons/kimi-ai-icon.svg", invert: false },
+  { name: "Codex", src: "/icons/codex-icon.svg", invert: false },
+];
+
+const MARQUEE_HALF_ONE = [
+  ...MARQUEE_CLIENTS,
+  ...MARQUEE_CLIENTS,
+  ...MARQUEE_CLIENTS,
+];
+
+const MARQUEE_HALF_TWO = [
+  ...MARQUEE_CLIENTS.slice().reverse(),
+  ...MARQUEE_CLIENTS.slice().reverse(),
+  ...MARQUEE_CLIENTS.slice().reverse(),
 ];
 
 export default function AdminMcpPage() {
   const [search, setSearch] = useState("");
   const [copiedUrl, setCopiedUrl] = useState(false);
-  const [tokens, setTokens] = useState<McpTokenRecord[]>(MCP_TOKENS);
 
   const filteredProviders = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -56,44 +61,10 @@ export default function AdminMcpPage() {
     window.setTimeout(() => setCopiedUrl(false), 1800);
   }
 
-  function toggleToken(id: string) {
-    setTokens((prev) =>
-      prev.map((t) =>
-        t.id === id
-          ? { ...t, status: t.status === "Active" ? "Revoked" : "Active" }
-          : t,
-      ),
-    );
-  }
-
-  function createDemoToken() {
-    const next: McpTokenRecord = {
-      id: `mcp-${Date.now()}`,
-      name: `mcp_ro_client_${tokens.length + 1}`,
-      client: "Custom AI Assistant",
-      scope: "Read-Only",
-      prefix: "rv_mcp_ro_7e2b••••••",
-      lastUsed: "Never",
-      requests24h: 0,
-      status: "Active",
-    };
-    setTokens((prev) => [next, ...prev]);
-  }
-
   return (
     <AdminShell
       title="MCP Integrations"
       subtitle="Read-only Model Context Protocol hub for AI assistants with private walk notes blocked"
-      actions={
-        <button
-          type="button"
-          onClick={createDemoToken}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#0015ff] px-4 py-2 text-xs font-medium text-white hover:bg-[#0004ff]"
-        >
-          <Plus className="h-3.5 w-3.5" />
-          New Read-Only Token
-        </button>
-      }
     >
       <style jsx global>{`
         @keyframes mcpMarqueeLeft {
@@ -154,40 +125,34 @@ export default function AdminMcpPage() {
 
           {/* Marquee Row 1 */}
           <div className="mcp-marquee-left flex w-max">
-            {[...MARQUEE_CLIENTS, ...MARQUEE_CLIENTS, ...MARQUEE_CLIENTS].map(
-              (item, idx) => (
-                <div
-                  key={`r1-${item.name}-${idx}`}
-                  title={item.name}
-                  className="mx-2 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#101015]/95 p-2 shadow-sm transition hover:scale-105"
-                >
-                  <span
-                    className={`flex h-9 w-9 items-center justify-center rounded-xl text-xs font-bold ${item.badge}`}
-                  >
-                    {item.initials}
-                  </span>
-                </div>
-              ),
-            )}
+            {[...MARQUEE_HALF_ONE, ...MARQUEE_HALF_ONE].map((item, idx) => (
+              <div
+                key={`r1-${item.name}-${idx}`}
+                title={item.name}
+                className="mx-2 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#12121a] p-2.5 shadow-sm transition hover:scale-105 hover:bg-[#1a1a26]"
+              >
+                <img
+                  src={item.src}
+                  alt={item.name}
+                  className={`h-8 w-8 object-contain ${item.invert ? "invert" : ""}`}
+                />
+              </div>
+            ))}
           </div>
 
           {/* Marquee Row 2 */}
           <div className="mcp-marquee-right mt-3.5 flex w-max">
-            {[
-              ...MARQUEE_CLIENTS.slice().reverse(),
-              ...MARQUEE_CLIENTS.slice().reverse(),
-              ...MARQUEE_CLIENTS.slice().reverse(),
-            ].map((item, idx) => (
+            {[...MARQUEE_HALF_TWO, ...MARQUEE_HALF_TWO].map((item, idx) => (
               <div
                 key={`r2-${item.name}-${idx}`}
                 title={item.name}
-                className="mx-2 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#101015]/95 p-2 shadow-sm transition hover:scale-105"
+                className="mx-2 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#12121a] p-2.5 shadow-sm transition hover:scale-105 hover:bg-[#1a1a26]"
               >
-                <span
-                  className={`flex h-9 w-9 items-center justify-center rounded-xl text-xs font-bold ${item.badge}`}
-                >
-                  {item.initials}
-                </span>
+                <img
+                  src={item.src}
+                  alt={item.name}
+                  className={`h-8 w-8 object-contain ${item.invert ? "invert" : ""}`}
+                />
               </div>
             ))}
           </div>
@@ -201,7 +166,7 @@ export default function AdminMcpPage() {
                 Browse MCP integrations
               </h2>
               <BadgeCheck
-                className="h-5 w-5 fill-[#0015ff] text-white"
+                className="h-5 w-5 fill-[#0015ff] text-[#101013]"
                 aria-label="Verified MCP Clients"
               />
             </div>
@@ -237,12 +202,14 @@ export default function AdminMcpPage() {
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
-                  <div
-                    className={`flex h-11 w-11 items-center justify-center rounded-xl text-sm font-bold ${provider.accentClass}`}
-                  >
-                    {provider.initials}
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#16161e] p-2">
+                    <img
+                      src={provider.iconSrc}
+                      alt={provider.name}
+                      className="h-7 w-7 object-contain"
+                    />
                   </div>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#16161c] px-2.5 py-0.5 text-[10.5px] font-semibold text-zinc-300 group-hover:bg-[#0015ff]/20 group-hover:text-blue-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#16161c] px-2.5 py-0.5 text-[10.5px] font-semibold text-zinc-300 group-hover:bg-[#1a1a24] group-hover:text-blue-300">
                     <Sparkles className="h-2.5 w-2.5" aria-hidden="true" />
                     {provider.transport}
                   </span>
@@ -269,6 +236,175 @@ export default function AdminMcpPage() {
           ))}
         </div>
 
+        {/* How RevivalStep MCP Helps Section (Cloned 2-card showcase) */}
+        <section className="mt-10 pt-4">
+          <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#16161c] px-2.5 py-1 text-[11px] font-semibold text-zinc-200">
+            <Sparkles className="h-3 w-3 text-blue-400" aria-hidden="true" />
+            How RevivalStep MCP Helps
+          </span>
+
+          <div className="mt-4 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+            <h3 className="max-w-lg font-display text-2xl font-semibold leading-tight tracking-tight text-white sm:text-[28px]">
+              Work flows better when everything stays connected.
+            </h3>
+            <p className="max-w-sm text-xs leading-relaxed text-zinc-400">
+              RevivalStep MCP removes friction from church pilot coordination
+              with simple, read-only tools your AI clients can adapt to any
+              workflow.
+            </p>
+          </div>
+
+          <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2">
+            {/* Left Card: Organized Workspaces */}
+            <div>
+              <div className="flex h-[270px] items-center justify-center rounded-[20px] bg-gradient-to-br from-[#1b221e] via-[#141917] to-[#0d100f] p-6 sm:p-8">
+                <div className="w-full max-w-[330px] rounded-2xl bg-[#101015] p-4 shadow-md">
+                  <div className="flex items-center justify-between pb-3">
+                    <div className="flex items-center gap-2 text-xs font-semibold text-white">
+                      <span>To-do</span>
+                      <span className="h-3 w-3 rounded-full bg-[#1e1e26]" />
+                      <span className="text-[11px] text-zinc-400">3</span>
+                    </div>
+                    <div className="flex -space-x-1.5">
+                      {[
+                        { label: "G", cls: "bg-emerald-500" },
+                        { label: "N", cls: "bg-sky-500" },
+                        { label: "H", cls: "bg-amber-500" },
+                        { label: "M", cls: "bg-rose-500" },
+                      ].map((b) => (
+                        <span
+                          key={b.label}
+                          className={`flex h-5 w-5 items-center justify-center rounded-full text-[9px] font-bold text-white ${b.cls}`}
+                        >
+                          {b.label}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5 pt-1 text-[11.5px]">
+                    <div className="flex items-center justify-between rounded-xl bg-[#08080b] px-3 py-2">
+                      <span className="font-medium text-zinc-200">
+                        Finalize Dawn Walk Route
+                      </span>
+                      <span className="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
+                        Completed
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-xl bg-[#08080b] px-3 py-2">
+                      <span className="font-medium text-zinc-200">
+                        QR Check-in Poster Print
+                      </span>
+                      <span className="rounded-md bg-amber-500/15 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
+                        Ongoing
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between rounded-xl bg-[#08080b] px-3 py-2">
+                      <span className="font-medium text-zinc-200">
+                        Weekly Verse Push Schedule
+                      </span>
+                      <span className="rounded-md bg-[#1a1a24] px-2 py-0.5 text-[10px] font-semibold text-blue-300">
+                        To-do
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <Link
+                href="/admin/mcp/guides/organized-workspaces"
+                className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-blue-300"
+              >
+                Organized Workspaces
+                <ArrowRight
+                  className="h-3.5 w-3.5 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-blue-300"
+                  aria-hidden="true"
+                />
+              </Link>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                Bring church tasks, pilot rosters, and walk event details
+                together. Keep everything structured, searchable, and synced.
+              </p>
+            </div>
+
+            {/* Right Card: Connected AI Providers */}
+            <div>
+              <div className="flex h-[270px] items-center justify-center rounded-[20px] bg-gradient-to-br from-[#141724] via-[#10131e] to-[#0b0d15] p-6 sm:p-8">
+                <div className="relative flex w-full max-w-[300px] flex-col items-center">
+                  <div
+                    aria-hidden="true"
+                    className="absolute top-5 bottom-8 w-px bg-white/15"
+                  />
+
+                  {[
+                    {
+                      id: "antigravity",
+                      name: "Antigravity MCP",
+                      icon: "/icons/google-antigravity-icon.png",
+                      badge: "IDE",
+                    },
+                    {
+                      id: "cursor",
+                      name: "Cursor MCP",
+                      icon: "/icons/cursor-ai-code-icon.png",
+                      badge: "Editor",
+                    },
+                    {
+                      id: "claude",
+                      name: "Claude MCP",
+                      icon: "/icons/claude-ai-icon.svg",
+                      badge: "CLI",
+                    },
+                  ].map((item, idx) => (
+                    <Link
+                      key={item.id}
+                      href={`/admin/mcp/${item.id}`}
+                      className={`relative z-10 flex w-full items-center justify-between rounded-xl bg-[#101015] px-3.5 py-2.5 shadow-sm transition hover:bg-[#181822] ${
+                        idx > 0 ? "mt-3" : ""
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 text-xs font-medium text-white">
+                        <img
+                          src={item.icon}
+                          alt={item.name}
+                          className="h-4 w-4 object-contain"
+                        />
+                        <span>{item.name}</span>
+                      </div>
+                      <span className="rounded-md bg-[#16161c] px-1.5 py-0.5 text-[10px] font-medium text-zinc-400">
+                        {item.badge}
+                      </span>
+                    </Link>
+                  ))}
+
+                  <Link
+                    href="/admin/mcp/guides/connected-providers"
+                    aria-label="Explore all MCP providers"
+                    className="relative z-10 mt-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#1e1e26] text-white shadow-sm transition hover:bg-[#282834]"
+                  >
+                    <Plus className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </div>
+              </div>
+
+              <Link
+                href="/admin/mcp/guides/connected-providers"
+                className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-white hover:text-blue-300"
+              >
+                Connected AI Providers
+                <ArrowRight
+                  className="h-3.5 w-3.5 text-zinc-400 transition group-hover:translate-x-0.5 group-hover:text-blue-300"
+                  aria-hidden="true"
+                />
+              </Link>
+              <p className="mt-1 text-xs leading-relaxed text-zinc-400">
+                Connect Antigravity, Cursor, Kimi, ChatGPT, Gemini, and Claude
+                to RevivalStep MCP with one shared schema and permission layer.
+              </p>
+            </div>
+          </div>
+        </section>
+
         {/* Strict Read-Only Policy Banner */}
         <div className="mt-7 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-emerald-500/10 px-5 py-4">
           <div className="flex items-center gap-3">
@@ -289,113 +425,6 @@ export default function AdminMcpPage() {
           </span>
         </div>
       </div>
-
-      {/* Tokens */}
-      <section className="mt-6 rounded-[24px] bg-[#101013] p-6">
-        <div className="flex items-center gap-2">
-          <Bot className="h-4 w-4 text-blue-400" />
-          <h2 className="font-display text-base font-medium text-white">
-            Issued Access Tokens
-          </h2>
-        </div>
-
-        <div className="mt-4 space-y-3">
-          {tokens.map((tok) => (
-            <div
-              key={tok.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-[#08080b] p-4"
-            >
-              <div>
-                <div className="flex items-center gap-2">
-                  <p className="font-mono text-xs font-medium text-white">
-                    {tok.name}
-                  </p>
-                  <span className="rounded-full bg-[#0015ff]/20 px-2 py-0.5 text-[10px] font-medium text-blue-300">
-                    {tok.scope}
-                  </span>
-                </div>
-                <p className="mt-1 text-[11px] text-zinc-400">
-                  {tok.client} ·{" "}
-                  <span className="font-mono text-zinc-300">{tok.prefix}</span>
-                </p>
-              </div>
-
-              <div className="flex items-center gap-4 text-xs">
-                <div className="text-right">
-                  <p className="text-zinc-200 tabular-nums">
-                    {tok.requests24h} req / 24h
-                  </p>
-                  <p className="text-[11px] text-zinc-500">
-                    Last used {tok.lastUsed}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => toggleToken(tok.id)}
-                  className={`cursor-pointer rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${
-                    tok.status === "Active"
-                      ? "bg-red-500/15 text-red-300 hover:bg-red-500/25"
-                      : "bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25"
-                  }`}
-                >
-                  {tok.status === "Active" ? "Revoke" : "Restore"}
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Request Logs */}
-      <section className="mt-6 rounded-[24px] bg-[#101013] p-6">
-        <h2 className="font-display text-base font-medium text-white">
-          Recent MCP Request Logs
-        </h2>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[680px] text-left text-xs">
-            <thead>
-              <tr className="text-zinc-400">
-                <th className="pb-3 font-medium">Tool</th>
-                <th className="pb-3 font-medium">Token</th>
-                <th className="pb-3 font-medium">Status</th>
-                <th className="pb-3 text-right font-medium">Latency</th>
-                <th className="pb-3 pl-4 font-medium">Summary</th>
-                <th className="pb-3 text-right font-medium">Time</th>
-              </tr>
-            </thead>
-            <tbody>
-              {MCP_REQUEST_LOGS.map((log) => (
-                <tr key={log.id}>
-                  <td className="py-3.5 pr-4 font-mono text-white">
-                    {log.tool}
-                  </td>
-                  <td className="py-3.5 pr-4 font-mono text-zinc-400">
-                    {log.tokenName}
-                  </td>
-                  <td className="py-3.5 pr-4">
-                    <span
-                      className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium ${
-                        log.status === "200 OK"
-                          ? "bg-emerald-500/15 text-emerald-300"
-                          : "bg-red-500/15 text-red-300"
-                      }`}
-                    >
-                      {log.status}
-                    </span>
-                  </td>
-                  <td className="py-3.5 text-right text-zinc-400 tabular-nums">
-                    {log.durationMs}ms
-                  </td>
-                  <td className="py-3.5 pl-4 text-zinc-300">{log.summary}</td>
-                  <td className="py-3.5 text-right text-zinc-500 tabular-nums">
-                    {log.timestamp}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
     </AdminShell>
   );
 }

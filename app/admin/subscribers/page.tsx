@@ -41,7 +41,7 @@ Marcus Reed,marcus.reed@example.com,Hill Country Chapel,Pro Walker
 Priya Menon,priya.menon@newhopekochi.in,New Hope Fellowship,Newsletter`;
 
 const PLAN_DOT_CLASS: Record<SubscriberRecord["plan"], string> = {
-  "Church Pilot": "bg-[#0015ff]",
+  "Church Pilot": "bg-[#1e1e26]",
   "Pro Walker": "bg-emerald-500",
   Newsletter: "bg-amber-500",
 };
@@ -355,7 +355,7 @@ export default function AdminSubscribersPage() {
             <button
               type="button"
               onClick={openAddModal}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#0015ff] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#0004ff]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1e1e26] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#282834]"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               Add Subscriber
@@ -389,7 +389,7 @@ export default function AdminSubscribersPage() {
                 {["DM", "ST", "HB"].map((init) => (
                   <span
                     key={init}
-                    className="flex h-5 w-5 items-center justify-center rounded-full bg-[#0015ff] text-[9px] font-semibold text-white"
+                    className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1e1e26] text-[9px] font-semibold text-white"
                   >
                     {init}
                   </span>
@@ -496,7 +496,7 @@ export default function AdminSubscribersPage() {
 
           {/* Bulk Selection Strip */}
           {selectedIds.length > 0 && (
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#0015ff]/15 px-4 py-2 text-xs">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-[#16161c] px-4 py-2 text-xs">
               <span className="font-semibold text-blue-200 tabular-nums">
                 {selectedIds.length} subscriber(s) selected
               </span>
@@ -608,7 +608,7 @@ export default function AdminSubscribersPage() {
                         key={s.id}
                         className={`transition hover:bg-white/[0.04] ${
                           isChecked
-                            ? "bg-[#0015ff]/10"
+                            ? "bg-[#181822]"
                             : idx % 2 === 1
                               ? "bg-white/[0.015]"
                               : ""
@@ -826,7 +826,7 @@ export default function AdminSubscribersPage() {
             </button>
             <button
               type="submit"
-              className="cursor-pointer rounded-full bg-[#0015ff] px-5 py-2 text-xs font-medium text-white hover:bg-[#0004ff]"
+              className="cursor-pointer rounded-full bg-[#1e1e26] px-5 py-2 text-xs font-medium text-white hover:bg-[#282834]"
             >
               {editing ? "Save Changes" : "Add Subscriber"}
             </button>
@@ -902,7 +902,7 @@ export default function AdminSubscribersPage() {
               type="button"
               onClick={handleImportCsv}
               disabled={parsedCsvRows.filter((r) => r.valid).length === 0}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#0015ff] px-4 py-2 text-xs font-medium text-white hover:bg-[#0004ff] disabled:opacity-40"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-[#1e1e26] px-4 py-2 text-xs font-medium text-white hover:bg-[#282834] disabled:opacity-40"
             >
               <FileSpreadsheet className="h-3.5 w-3.5" aria-hidden="true" />
               Import {parsedCsvRows.filter((r) => r.valid).length} Subscribers

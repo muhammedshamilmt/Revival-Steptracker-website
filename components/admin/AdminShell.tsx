@@ -16,7 +16,12 @@ const TOP_NAV_ITEMS = [
  { id: "overview", label: "Overview", href: "/admin" },
  { id: "subscribers", label: "Subscribers", href: "/admin/subscribers" },
  { id: "attendance", label: "Attendance", href: "/admin/attendance" },
+ { id: "analytics", label: "Analytics", href: "/admin/analytics" },
+ { id: "events", label: "Events", href: "/admin/events" },
+ { id: "users", label: "Users", href: "/admin/users" },
+ { id: "notifications", label: "Notifications", href: "/admin/notifications" },
  { id: "support", label: "Support", href: "/admin/support" },
+ { id: "contact", label: "Contact", href: "/admin/contact" },
  { id: "settings", label: "Settings", href: "/admin/settings" },
  { id: "database", label: "Database", href: "/admin/database" },
  { id: "connections", label: "Connections", href: "/admin/connections" },
@@ -53,6 +58,7 @@ interface AdminShellProps {
  title: string;
  subtitle: string;
  actions?: ReactNode;
+ titleActions?: ReactNode;
  children: ReactNode;
 }
 
@@ -60,6 +66,7 @@ export function AdminShell({
  title,
  subtitle,
  actions,
+ titleActions,
  children,
 }: AdminShellProps) {
  const pathname = usePathname();
@@ -217,7 +224,7 @@ export function AdminShell({
  aria-current={isActive ? "page" : undefined}
  className={`shrink-0 rounded-full px-3.5 py-2 text-xs font-medium transition ${
  isActive
- ? "bg-[#0015ff] px-4 text-white"
+ ? "bg-[#1e1e26] px-4 text-white"
  : "text-zinc-300 hover:bg-white/10 hover:text-white"
  }`}
  >
@@ -249,7 +256,7 @@ export function AdminShell({
  className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition hover:bg-white/15"
  >
  <Bell className="h-4 w-4" aria-hidden="true" />
- <span className="absolute top-2 right-2.5 h-1.5 w-1.5 rounded-full bg-[#0015ff]" />
+ <span className="absolute top-2 right-2.5 h-1.5 w-1.5 rounded-full bg-[#1e1e26]" />
  </button>
 
  {notifOpen && (
@@ -284,6 +291,15 @@ export function AdminShell({
  </li>
  ))}
  </ul>
+ <div className="mt-2 pt-2">
+ <Link
+ href="/admin/notifications"
+ onClick={() => setNotifOpen(false)}
+ className="block rounded-xl bg-[#16161c] py-2 text-center text-[11px] font-semibold text-zinc-200 transition hover:bg-[#1e1e26] hover:text-white"
+ >
+ View all notifications
+ </Link>
+ </div>
  </div>
  )}
  </div>
@@ -305,6 +321,9 @@ export function AdminShell({
  {subtitle}
  </p>
  </div>
+ {titleActions && (
+ <div className="flex items-center gap-2">{titleActions}</div>
+ )}
  </div>
 
  {children}
@@ -320,7 +339,7 @@ export function AdminShell({
  aria-live="polite"
  className="fixed top-6 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-2.5 rounded-full bg-[#121216]/95 px-4 py-2 text-xs font-medium text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] backdrop-blur-md"
  >
- <span className="h-2 w-2 rounded-full bg-[#0015ff]" />
+ <span className="h-2 w-2 rounded-full bg-[#1e1e26]" />
  <span>{toast}</span>
  </div>
  )}

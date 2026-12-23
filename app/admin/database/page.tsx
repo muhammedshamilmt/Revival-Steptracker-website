@@ -218,7 +218,7 @@ export default function AdminDatabasePage() {
       .slice(4)
       .reduce((acc, t) => acc + t.rowCount, 0);
     const colors = [
-      "bg-[#0015ff]",
+      "bg-[#1e1e26]",
       "bg-blue-400",
       "bg-emerald-500",
       "bg-amber-400",
@@ -338,7 +338,7 @@ export default function AdminDatabasePage() {
               type="button"
               onClick={handleExportCsv}
               disabled={filteredRows.length === 0}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#0015ff] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#0004ff] disabled:opacity-45"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#1e1e26] px-3.5 py-1.5 text-xs font-medium text-white transition hover:bg-[#282834] disabled:opacity-45"
             >
               <Download className="h-3.5 w-3.5" aria-hidden="true" />
               Export CSV
@@ -402,7 +402,7 @@ export default function AdminDatabasePage() {
                         }}
                         className={`flex w-full cursor-pointer items-center justify-between rounded-xl px-2.5 py-1.5 text-left text-xs transition ${
                           active
-                            ? "bg-[#0015ff] font-semibold text-white"
+                            ? "bg-[#1e1e26] font-semibold text-white"
                             : "text-zinc-400 hover:bg-white/[0.05] hover:text-white"
                         }`}
                       >
@@ -468,7 +468,7 @@ export default function AdminDatabasePage() {
                       onClick={() => setActiveTab(tab.id)}
                       className={`cursor-pointer rounded-lg px-3.5 py-1.5 text-xs font-medium transition ${
                         active
-                          ? "bg-[#0015ff] font-semibold text-white"
+                          ? "bg-[#1e1e26] font-semibold text-white"
                           : "text-zinc-400 hover:text-white"
                       }`}
                     >
@@ -657,7 +657,7 @@ export default function AdminDatabasePage() {
                               PK
                             </span>
                           ) : col.isForeignKey ? (
-                            <span className="rounded-full bg-[#0015ff]/20 px-2 py-0.5 text-[10.5px] font-semibold text-blue-300">
+                            <span className="rounded-full bg-[#1a1a24] px-2 py-0.5 text-[10.5px] font-semibold text-blue-300">
                               FK
                             </span>
                           ) : (
@@ -731,7 +731,7 @@ export default function AdminDatabasePage() {
                             onClick={() => setUsageScope(opt.id)}
                             className={`cursor-pointer rounded-lg px-2 py-1 transition ${
                               usageScope === opt.id
-                                ? "bg-[#0015ff] font-semibold text-white"
+                                ? "bg-[#1e1e26] font-semibold text-white"
                                 : "text-zinc-400 hover:text-white"
                             }`}
                           >
@@ -847,7 +847,7 @@ export default function AdminDatabasePage() {
                             onClick={() => setLogFilter(f.id)}
                             className={`cursor-pointer rounded-full px-2.5 py-0.5 transition ${
                               logFilter === f.id
-                                ? "bg-[#0015ff] text-white"
+                                ? "bg-[#1e1e26] text-white"
                                 : "text-zinc-400 hover:text-white"
                             }`}
                           >

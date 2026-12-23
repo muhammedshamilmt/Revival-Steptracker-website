@@ -493,7 +493,7 @@ export default function AdminConnectionsPage() {
                   onClick={() => setViewMode(tab.id)}
                   className={`cursor-pointer rounded-lg px-3.5 py-1 text-xs font-semibold transition ${
                     active
-                      ? "bg-[#0015ff] text-white"
+                      ? "bg-[#1e1e26] text-white"
                       : "text-zinc-400 hover:text-white"
                   }`}
                 >
@@ -516,7 +516,7 @@ export default function AdminConnectionsPage() {
             <button
               type="button"
               onClick={() => handleCopySql(null)}
-              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#0015ff] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#0004ff]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#1e1e26] px-4 py-1.5 text-xs font-medium text-white transition hover:bg-[#282834]"
             >
               {copiedSql ? (
                 <Check className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
@@ -561,7 +561,7 @@ export default function AdminConnectionsPage() {
                     onClick={() => setAnimateFlow((prev) => !prev)}
                     className={`inline-flex cursor-pointer items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold transition ${
                       animateFlow
-                        ? "bg-[#0015ff]/25 text-blue-300"
+                        ? "bg-[#1e1e28] text-blue-300"
                         : "text-zinc-400 hover:text-white"
                     }`}
                   >
@@ -951,7 +951,7 @@ export default function AdminConnectionsPage() {
                             {tableRels.map((rel) => (
                               <span
                                 key={rel.id}
-                                className="inline-flex items-center gap-1 rounded-full bg-[#0015ff]/20 px-2.5 py-0.5 text-[10.5px] font-medium text-blue-300"
+                                className="inline-flex items-center gap-1 rounded-full bg-[#1a1a24] px-2.5 py-0.5 text-[10.5px] font-medium text-blue-300"
                               >
                                 <Link2 className="h-2.5 w-2.5" />
                                 {rel.sourceColumn} → {rel.targetTable}
@@ -1001,7 +1001,7 @@ export default function AdminConnectionsPage() {
                         onClick={() => setInspectorTab(t)}
                         className={`cursor-pointer rounded-lg px-2.5 py-1 text-xs font-semibold capitalize transition ${
                           inspectorTab === t
-                            ? "bg-[#0015ff] text-white"
+                            ? "bg-[#1e1e26] text-white"
                             : "text-zinc-400 hover:text-white"
                         }`}
                       >
@@ -1039,7 +1039,7 @@ export default function AdminConnectionsPage() {
                                 {rel.sourceColumn} → {rel.targetColumn}
                               </p>
                             </div>
-                            <span className="rounded-md bg-[#0015ff]/20 px-1.5 py-0.5 text-[10px] font-semibold text-blue-300">
+                            <span className="rounded-md bg-[#1a1a24] px-1.5 py-0.5 text-[10px] font-semibold text-blue-300">
                               Outgoing
                             </span>
                           </button>
@@ -1147,7 +1147,7 @@ export default function AdminConnectionsPage() {
               <button
                 type="button"
                 onClick={() => handleCopySql(activeTable)}
-                className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0015ff] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#0004ff]"
+                className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1e1e26] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#282834]"
               >
                 <Layers className="h-3.5 w-3.5" aria-hidden="true" />
                 Copy {activeTable.name} SQL

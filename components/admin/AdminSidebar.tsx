@@ -5,6 +5,7 @@ import Link from "next/link";
 import {
  Archive,
  BarChart2,
+ Bell,
  Box,
  CheckSquare,
  Database,
@@ -16,6 +17,7 @@ import {
  LayoutGrid,
  LifeBuoy,
  ListTodo,
+ Mail,
  PanelLeftClose,
  Search,
  Settings,
@@ -48,7 +50,9 @@ export interface SidebarNavItem {
  | "key"
  | "todo"
  | "git-branch"
- | "support";
+ | "support"
+ | "contact"
+ | "bell";
 }
 
 interface SidebarSection {
@@ -91,12 +95,47 @@ const SIDEBAR_SECTIONS: SidebarSection[] = [
  href: "/admin/attendance",
  icon: "chart",
  },
+ {
+ id: "analytics",
+ label: "Analytics & Reports",
+ todoId: "ANL-01",
+ href: "/admin/analytics",
+ icon: "trending",
+ },
+ {
+ id: "events",
+ label: "Events",
+ todoId: "EVT-01",
+ href: "/admin/events",
+ icon: "star",
+ },
  ],
  },
  {
  id: "admin",
  heading: "Administration",
  items: [
+ {
+ id: "users",
+ label: "Users",
+ todoId: "ADM-06",
+ href: "/admin/users",
+ icon: "key",
+ },
+ {
+ id: "contact",
+ label: "Contact",
+ todoId: "CON-01",
+ href: "/admin/contact",
+ icon: "contact",
+ },
+ {
+ id: "notifications",
+ label: "Notifications",
+ todoId: "NTF-01",
+ href: "/admin/notifications",
+ icon: "bell",
+ },
  {
  id: "settings",
  label: "Settings",
@@ -193,6 +232,10 @@ function NavIcon({
  return <GitBranch className={cls} aria-hidden="true" />;
  case "support":
  return <LifeBuoy className={cls} aria-hidden="true" />;
+ case "contact":
+ return <Mail className={cls} aria-hidden="true" />;
+ case "bell":
+ return <Bell className={cls} aria-hidden="true" />;
  }
 }
 
@@ -261,7 +304,7 @@ export function AdminSidebar({
  {/* Top Identity Chrome Bar (Cloned from Samajam-Dashboard in dark theme) */}
  <div className="mb-2.5 flex items-center justify-between gap-1.5 px-1 pt-0.5">
  <div className="flex min-w-0 items-center gap-1.5">
- <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0015ff] text-white shadow-xs">
+ <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#1e1e26] text-white shadow-xs">
  <svg
  viewBox="0 0 24 24"
  fill="none"
@@ -375,7 +418,7 @@ export function AdminSidebar({
  const isActive = item.id === activeNavId;
  const sharedClasses = `flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] transition ${
  isActive
- ? "bg-[#0015ff] font-semibold text-white"
+ ? "bg-[#1e1e26] font-semibold text-white"
  : "font-medium text-zinc-400 hover:bg-white/[0.06] hover:text-white"
  }`;
 
@@ -404,7 +447,7 @@ export function AdminSidebar({
  href="/"
  className="flex w-full items-center gap-2.5 rounded-xl bg-[#16161c] px-3 py-2.5 text-left text-[13px] font-medium text-zinc-200 transition hover:bg-[#1e1e26] hover:text-white"
  >
- <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#0015ff]/20 text-blue-400">
+ <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[#1a1a24] text-blue-400">
  <Star className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
  </span>
  <span className="truncate">View Public Site</span>

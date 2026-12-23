@@ -157,7 +157,7 @@ export function AttendanceForecastSection({
 
  <div className="flex flex-col items-start gap-3 md:items-end">
  <div className="flex flex-wrap items-center gap-2">
- <span className="rounded-full bg-[#0015ff]/15 px-3 py-1 text-xs font-medium text-blue-300">
+ <span className="rounded-full bg-[#16161c] px-3 py-1 text-xs font-medium text-blue-300">
  {data.targetPill}
  </span>
 
