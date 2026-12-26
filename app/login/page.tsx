@@ -223,59 +223,9 @@ export default function LoginPage() {
       </div>
 
       {/* Main Split Auth Card */}
-      <main className="relative z-10 grid w-full max-w-[960px] grid-cols-1 overflow-hidden rounded-[24px] bg-[#08080b] p-3 shadow-2xl md:grid-cols-[1.04fr_1fr]">
+      <main className="relative z-10 overflow-hidden rounded-[24px] bg-[#08080b] p-3 shadow-2xl md:grid-cols-[1.04fr_1fr]">
         {/* Left Atmospheric Brand Panel (No Steps) */}
-        <section
-          aria-label="RevivalStep Brand"
-          className="relative flex min-h-[260px] flex-col justify-between overflow-hidden rounded-[18px] p-7 sm:p-10 md:min-h-[560px]"
-          style={{
-            background:
-              "radial-gradient(92% 70% at 50% -4%, rgba(165, 180, 252, 0.92) 0%, rgba(38, 59, 255, 0.78) 32%, rgba(0, 21, 255, 0.42) 56%, rgba(8, 8, 11, 0.96) 88%), #08080b",
-          }}
-        >
-          {/* Top Back Link */}
-          <div className="flex items-center justify-between">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-full bg-black/30 px-3 py-1.5 text-xs font-medium text-zinc-200 backdrop-blur-md transition hover:bg-black/50 hover:text-white"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-              Back to site
-            </Link>
-          </div>
-
-
-          <div className="my-auto flex flex-col items-center pt-8 text-center md:pt-20">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-white p-1 shadow-md">
-                <Image
-                  src="/images/logo/logo.png"
-                  alt="RevivalStep"
-                  width={32}
-                  height={32}
-                  className="h-full w-full object-contain"
-                />
-              </div>
-              <span className="text-base font-semibold tracking-tight text-white">
-                RevivalStep
-              </span>
-            </div>
-
-            <h1 className="mt-5 max-w-[300px] text-2xl font-semibold tracking-tight text-white sm:text-[28px] sm:leading-tight">
-              Walk Every Street in Prayer
-            </h1>
-
-            <p className="mt-3 max-w-[310px] text-[13px] leading-relaxed text-zinc-300/90">
-              Sign in to coordinate city prayer walks, pilot church groups, and
-              live attendance across your network.
-            </p>
-          </div>
-
-
-          <div className="pt-6 text-center text-[11px] font-medium text-zinc-400/80">
-            Global Prayer Walk Companion · Pilot 1
-          </div>
-        </section>
+        {/* x */}
 
         {/* Right Login Form Panel */}
         <section

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   Check,
   CheckCircle2,
@@ -22,14 +23,12 @@ import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminModal } from "@/components/admin/shared/AdminModal";
 import { CustomSelect } from "@/components/admin/shared/CustomSelect";
 import { RoundCheckbox } from "@/components/admin/shared/RoundCheckbox";
-
-type UserRole =
-  | "Pro Walker"
-  | "Pilot Walker"
-  | "Church Member"
-  | "Group Host";
-
-type UserStatus = "Active" | "Invited" | "Suspended";
+import {
+  INITIAL_USERS,
+  type AdminUserRecord,
+  type UserRole,
+  type UserStatus,
+} from "@/lib/users-demo-data";
 
 type RoleTab =
   | "all"
@@ -38,136 +37,6 @@ type RoleTab =
   | "Church Member"
   | "Group Host"
   | "suspended";
-
-interface AdminUserRecord {
-  id: string;
-  name: string;
-  email: string;
-  avatarGradient: string;
-  role: UserRole;
-  churchGroup: string;
-  city: string;
-  twoFactor: boolean;
-  status: UserStatus;
-  walksCompleted: number;
-  lastActive: string;
-  joinedAt: string;
-}
-
-const INITIAL_USERS: AdminUserRecord[] = [
-  {
-    id: "usr-1",
-    name: "Daniel Mathews",
-    email: "daniel@revivalsteps.com",
-    avatarGradient: "from-indigo-400 via-blue-500 to-sky-400",
-    role: "Group Host",
-    churchGroup: "All Groups · Pilot 1",
-    city: "London, UK",
-    twoFactor: true,
-    status: "Active",
-    walksCompleted: 48,
-    lastActive: "Online now",
-    joinedAt: "Jan 12, 2026",
-  },
-  {
-    id: "usr-2",
-    name: "Sarah Thomas",
-    email: "sarah@revivalsteps.com",
-    avatarGradient: "from-rose-400 via-fuchsia-500 to-indigo-500",
-    role: "Pro Walker",
-    churchGroup: "New Hope Fellowship",
-    city: "Kochi, IN",
-    twoFactor: true,
-    status: "Active",
-    walksCompleted: 34,
-    lastActive: "8 min ago",
-    joinedAt: "Feb 04, 2026",
-  },
-  {
-    id: "usr-3",
-    name: "Hannah George",
-    email: "hannah.g@gracecity.org.uk",
-    avatarGradient: "from-amber-400 via-orange-400 to-rose-400",
-    role: "Pilot Walker",
-    churchGroup: "Grace City Church",
-    city: "London, UK",
-    twoFactor: true,
-    status: "Active",
-    walksCompleted: 29,
-    lastActive: "19 min ago",
-    joinedAt: "Feb 18, 2026",
-  },
-  {
-    id: "usr-4",
-    name: "Marcus Reed",
-    email: "marcus@hillcountryaustin.org",
-    avatarGradient: "from-emerald-400 via-teal-500 to-sky-500",
-    role: "Pro Walker",
-    churchGroup: "Hill Country Chapel",
-    city: "Austin, US",
-    twoFactor: true,
-    status: "Active",
-    walksCompleted: 22,
-    lastActive: "1 hr ago",
-    joinedAt: "Mar 03, 2026",
-  },
-  {
-    id: "usr-5",
-    name: "Hannah Brooks",
-    email: "hannah@revivalsteps.com",
-    avatarGradient: "from-violet-400 via-purple-500 to-indigo-500",
-    role: "Church Member",
-    churchGroup: "All Groups · Pilot 1",
-    city: "Manchester, UK",
-    twoFactor: false,
-    status: "Active",
-    walksCompleted: 14,
-    lastActive: "22 min ago",
-    joinedAt: "Mar 19, 2026",
-  },
-  {
-    id: "usr-6",
-    name: "Lukas Weber",
-    email: "lukas@mitteprayer.de",
-    avatarGradient: "from-sky-400 via-indigo-400 to-violet-500",
-    role: "Pilot Walker",
-    churchGroup: "Mitte Prayer Network",
-    city: "Berlin, DE",
-    twoFactor: true,
-    status: "Active",
-    walksCompleted: 19,
-    lastActive: "3 hrs ago",
-    joinedAt: "Apr 07, 2026",
-  },
-  {
-    id: "usr-7",
-    name: "Priya Menon",
-    email: "priya.menon@newhopekochi.in",
-    avatarGradient: "from-pink-400 via-rose-400 to-amber-300",
-    role: "Church Member",
-    churchGroup: "New Hope Fellowship",
-    city: "Kochi, IN",
-    twoFactor: false,
-    status: "Invited",
-    walksCompleted: 0,
-    lastActive: "Invite sent 2d ago",
-    joinedAt: "Dec 21, 2026",
-  },
-  {
-    id: "usr-8",
-    name: "Caleb Foster",
-    email: "caleb@gracecity.org.uk",
-    avatarGradient: "from-zinc-400 via-slate-500 to-zinc-600",
-    role: "Church Member",
-    churchGroup: "Grace City Church",
-    city: "London, UK",
-    twoFactor: false,
-    status: "Suspended",
-    walksCompleted: 6,
-    lastActive: "Nov 14, 2026",
-    joinedAt: "May 11, 2026",
-  },
-];
 
 const ROLE_TABS: { id: RoleTab; label: string }[] = [
   { id: "all", label: "All Users" },
@@ -394,6 +263,8 @@ export default function AdminUsersPage() {
         id: `usr-${Date.now()}`,
         name: trimmedName,
         email: trimmedEmail,
+        phone: "—",
+        bio: `RevivalStep ${roleInput} in ${churchInput}.`,
         avatarGradient: "from-indigo-400 via-sky-400 to-emerald-400",
         role: roleInput,
         churchGroup: churchInput,
@@ -401,8 +272,14 @@ export default function AdminUsersPage() {
         twoFactor: twoFactorInput,
         status: statusInput,
         walksCompleted: 0,
+        totalSteps: 0,
+        streakDays: 0,
+        coverageKm: 0,
+        dailyStepGoal: 8000,
         lastActive: statusInput === "Invited" ? "Invite sent just now" : "Online now",
         joinedAt: "Dec 23, 2026",
+        recentWalks: [],
+        activityLogs: [],
       };
       setUsers((prev) => [created, ...prev]);
       showToast(`Invited ${trimmedName} (${roleInput})`);
@@ -686,21 +563,24 @@ export default function AdminUsersPage() {
                         />
                       </td>
                       <td className="px-4 py-3.5">
-                        <div className="flex items-center gap-3">
+                        <Link
+                          href={`/admin/users/${u.id}`}
+                          className="group/user flex items-center gap-3"
+                        >
                           <span
                             className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${u.avatarGradient} text-[11px] font-semibold text-white`}
                           >
                             {getInitials(u.name)}
                           </span>
                           <div className="min-w-0">
-                            <p className="truncate font-semibold text-white">
+                            <p className="truncate font-semibold text-white transition group-hover/user:text-zinc-300">
                               {u.name}
                             </p>
                             <p className="truncate text-[11px] text-zinc-500">
                               {u.email}
                             </p>
                           </div>
-                        </div>
+                        </Link>
                       </td>
                       <td className="px-4 py-3.5">
                         <span className="inline-flex items-center rounded-lg bg-[#16161e] px-2.5 py-1 text-[11px] font-medium text-zinc-200">

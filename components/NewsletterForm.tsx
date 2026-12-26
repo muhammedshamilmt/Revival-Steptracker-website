@@ -43,7 +43,7 @@ const VARIANT_CONFIG: Record<
     inputClassName:
       "w-full flex-1 rounded-full border border-white/10 bg-[#08080b] px-5 py-3 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#0015ff] focus:outline-none sm:w-auto",
     buttonClassName:
-      "inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#0015ff] px-6 py-3 text-sm font-medium text-white shadow-[0_0_32px_-2px_rgba(0,21,255,0.75)] transition-all hover:bg-[#0004ff] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto",
+      "inline-flex w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#0015ff] px-6 py-3 text-sm font-medium text-white  transition-all hover:bg-[#0004ff] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto",
   },
   footer: {
     inputId: "footer-email",
@@ -240,9 +240,8 @@ export function NewsletterForm({ variant }: { variant: NewsletterVariant }) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className={`${config.buttonClassName} ${
-            isSuccess ? "!bg-emerald-600 hover:!bg-emerald-500" : ""
-          }`}
+          className={`${config.buttonClassName} ${isSuccess ? "!bg-emerald-600 hover:!bg-emerald-500" : ""
+            }`}
         >
           {isSubmitting ? (
             config.loadingLabel
@@ -263,11 +262,10 @@ export function NewsletterForm({ variant }: { variant: NewsletterVariant }) {
           <div
             role="status"
             aria-live="polite"
-            className={`fixed top-6 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-3 rounded-full bg-[#121216]/95 py-2 pr-4 pl-2.5 text-sm font-medium whitespace-nowrap text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] backdrop-blur-md transition-all duration-300 ease-out ${
-              toastVisible
-                ? "translate-y-0 scale-100 opacity-100"
-                : "-translate-y-3 scale-95 opacity-0"
-            }`}
+            className={`fixed top-6 left-1/2 z-[100] flex -translate-x-1/2 items-center gap-3 rounded-full bg-[#121216]/95 py-2 pr-4 pl-2.5 text-sm font-medium whitespace-nowrap text-white shadow-[0_14px_36px_rgba(0,0,0,0.75)] backdrop-blur-md transition-all duration-300 ease-out ${toastVisible
+              ? "translate-y-0 scale-100 opacity-100"
+              : "-translate-y-3 scale-95 opacity-0"
+              }`}
           >
             <span
               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${TOAST_BADGE_STYLES[toast.tone]}`}

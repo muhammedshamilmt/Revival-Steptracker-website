@@ -6,9 +6,17 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import {
  ArrowUpRight,
+ BadgeCheck,
  Bell,
  CheckCircle2,
+ CreditCard,
+ Info,
+ LogOut,
  PanelLeft,
+ Plus,
+ SlidersHorizontal,
+ Users,
+ Zap,
 } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 
@@ -74,6 +82,7 @@ export function AdminShell({
  const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
  const [notifOpen, setNotifOpen] = useState(false);
+ const [profileOpen, setProfileOpen] = useState(false);
  const [selectedGroupId, setSelectedGroupId] = useState("all");
  const [toast, setToast] = useState<string | null>(null);
 
@@ -250,7 +259,10 @@ export function AdminShell({
  <div className="relative">
  <button
  type="button"
- onClick={() => setNotifOpen((prev) => !prev)}
+ onClick={() => {
+ setNotifOpen((prev) => !prev);
+ setProfileOpen(false);
+ }}
  aria-expanded={notifOpen}
  aria-label="Notifications"
  className="relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md transition hover:bg-white/15"
@@ -304,9 +316,110 @@ export function AdminShell({
  )}
  </div>
 
- {/* Admin Avatar */}
- <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-[#0015ff] to-blue-400 text-xs font-semibold text-white ">
+ {/* Admin Avatar & Profile Dropdown */}
+ <div className="relative">
+ <button
+ type="button"
+ onClick={() => {
+ setProfileOpen((prev) => !prev);
+ setNotifOpen(false);
+ }}
+ aria-expanded={profileOpen}
+ aria-label="Open profile menu"
+ className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-gradient-to-br from-[#0015ff] to-blue-400 text-xs font-semibold text-white transition hover:opacity-90"
+ >
  DM
+ </button>
+
+ {profileOpen && (
+ <div className="absolute right-0 z-50 mt-2.5 w-72 rounded-[22px] bg-[#101015] p-2.5 text-white shadow-2xl">
+ {/* Top User Header Card */}
+ <div className="flex items-center justify-between gap-3 rounded-2xl bg-[#16161e] p-3.5">
+ <div className="min-w-0">
+ <p className="truncate text-sm font-semibold text-white">
+ Daniel Mathews
+ </p>
+ <p className="truncate text-xs text-zinc-400">
+ daniel@revivalsteps.com
+ </p>
+ </div>
+ <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0015ff] to-blue-400 text-xs font-semibold text-white">
+ DM
+ </div>
+ </div>
+
+ {/* Primary Menu Items */}
+ <div className="mt-2 space-y-0.5">
+ <Link
+ href="/admin/settings"
+ onClick={() => setProfileOpen(false)}
+ className="flex items-center gap-3 rounded-xl bg-[#1a1a23] px-3 py-2.5 text-xs font-medium text-white transition hover:bg-[#22222e]"
+ >
+ <BadgeCheck className="h-4 w-4 shrink-0 text-zinc-200" aria-hidden="true" />
+ <span>Profile</span>
+ </Link>
+
+ <Link
+ href="/admin/events"
+ onClick={() => setProfileOpen(false)}
+ className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium text-zinc-300 transition hover:bg-[#1a1a23] hover:text-white"
+ >
+ <span className="flex items-center gap-3">
+ <Users className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
+ <span>Community</span>
+ </span>
+ <span className="flex h-5 w-5 items-center justify-center rounded-full bg-[#1a1a23] text-zinc-400">
+ <Plus className="h-3 w-3" aria-hidden="true" />
+ </span>
+ </Link>
+
+ <Link
+ href="/admin/subscribers"
+ onClick={() => setProfileOpen(false)}
+ className="flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-medium text-zinc-300 transition hover:bg-[#1a1a23] hover:text-white"
+ >
+ <span className="flex items-center gap-3">
+ <CreditCard className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
+ <span>Subscription</span>
+ </span>
+ <span className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold tracking-wide text-emerald-400">
+ <Zap className="h-2.5 w-2.5 fill-emerald-400" aria-hidden="true" />
+ PRO
+ </span>
+ </Link>
+
+ <Link
+ href="/admin/settings"
+ onClick={() => setProfileOpen(false)}
+ className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-zinc-300 transition hover:bg-[#1a1a23] hover:text-white"
+ >
+ <SlidersHorizontal className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
+ <span>Settings</span>
+ </Link>
+ </div>
+
+ {/* Footer Menu Items */}
+ <div className="mt-2 space-y-0.5 pt-1">
+ <Link
+ href="/admin/support"
+ onClick={() => setProfileOpen(false)}
+ className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-zinc-300 transition hover:bg-[#1a1a23] hover:text-white"
+ >
+ <Info className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
+ <span>Help center</span>
+ </Link>
+
+ <Link
+ href="/login"
+ onClick={() => setProfileOpen(false)}
+ className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-xs font-medium text-zinc-300 transition hover:bg-[#1a1a23] hover:text-rose-400"
+ >
+ <LogOut className="h-4 w-4 shrink-0 text-zinc-400" aria-hidden="true" />
+ <span>Sign out</span>
+ </Link>
+ </div>
+ </div>
+ )}
  </div>
  </div>
  </header>

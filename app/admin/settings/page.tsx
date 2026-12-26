@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminModal } from "@/components/admin/shared/AdminModal";
+import { CustomDatePicker } from "@/components/admin/shared/CustomDatePicker";
 import { CustomSelect } from "@/components/admin/shared/CustomSelect";
 import {
   ADMIN_ACCOUNTS,
@@ -760,11 +761,13 @@ export default function AdminSettingsPage() {
                     }}
                     className="grid gap-2.5 sm:grid-cols-12"
                   >
-                    <input
-                      type="date"
+                    <CustomDatePicker
+                      ariaLabel="Holiday date"
+                      format="iso"
                       value={newHolidayDate}
-                      onChange={(e) => setNewHolidayDate(e.target.value)}
-                      className="rounded-xl bg-[#14141a] px-3 py-2 text-xs text-white focus:outline-none sm:col-span-4"
+                      onChange={setNewHolidayDate}
+                      className="sm:col-span-4"
+                      buttonClassName="py-2 bg-[#14141a]"
                     />
                     <input
                       type="text"

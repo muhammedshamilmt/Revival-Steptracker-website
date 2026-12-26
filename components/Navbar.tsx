@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 const NAV_LINKS = [
   { label: "Home", href: "/#home" },
   { label: "About", href: "/#about" },
-  { label: "Features", href: "/#features" },
+  { label: "Features", href: "/features" },
+  { label: "Contact", href: "/contact" },
   { label: "FAQ", href: "/#faq" },
 ];
 
@@ -33,7 +35,7 @@ export function Navbar() {
         className="pointer-events-auto flex items-center justify-center"
       >
         {/* 1. Left Circular Logo Pill (no outline, real logo.png) */}
-        <a
+        <Link
           href="/#home"
           aria-label="RevivalStep Home"
           className="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#121216] p-2 shadow-[0_12px_36px_-8px_rgba(0,0,0,0.9)] transition-transform hover:scale-[1.03]"
@@ -46,7 +48,7 @@ export function Navbar() {
             priority
             className="h-full w-full object-contain rounded-full"
           />
-        </a>
+        </Link>
 
         {/* Desktop Center Links Pill (larger, no inner outline) */}
         <div className="hidden items-center md:flex">
@@ -61,12 +63,12 @@ export function Navbar() {
                     className="mx-6 h-4 w-px bg-white/15"
                   />
                 )}
-                <a
+                <Link
                   href={item.href}
                   className="whitespace-nowrap transition-colors hover:text-white"
                 >
                   {item.label}
-                </a>
+                </Link>
               </div>
             ))}
           </div>
@@ -76,14 +78,14 @@ export function Navbar() {
         <MetaballBridge />
 
         {/* 3. Right Action Pill (larger, no outline) */}
-        <a
+        <Link
           href="/#cta"
           className="relative z-10 flex h-14 items-center rounded-full bg-[#121216] p-1.5 shadow-[0_12px_36px_-8px_rgba(0,0,0,0.9)]"
         >
-          <span className="flex h-full items-center rounded-full bg-[#0015ff] px-7 text-sm font-medium whitespace-nowrap text-white shadow-[0_0_24px_-4px_rgba(0,21,255,0.75)] transition-colors hover:bg-[#0004ff]">
+          <span className="flex h-full items-center rounded-full bg-[#0015ff] px-7 text-sm font-medium whitespace-nowrap text-white  transition-colors hover:bg-[#0004ff]">
             Join Waitlist
           </span>
-        </a>
+        </Link>
 
         {/* Mobile Menu Button Pill */}
         <div className="flex items-center md:hidden">
@@ -118,7 +120,7 @@ export function Navbar() {
         <div className="pointer-events-auto mt-3 w-full max-w-xs rounded-[28px] bg-[#0d0d12]/95 p-3 shadow-[0_24px_64px_-12px_rgba(0,0,0,0.95),0_0_40px_-16px_rgba(0,21,255,0.45)] backdrop-blur-2xl md:hidden">
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((item) => (
-              <a
+              <Link
                 key={item.label}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
@@ -139,17 +141,17 @@ export function Navbar() {
                     strokeLinejoin="round"
                   />
                 </svg>
-              </a>
+              </Link>
             ))}
           </div>
 
-          <a
+          <Link
             href="/#cta"
             onClick={() => setMobileOpen(false)}
-            className="mt-2.5 flex w-full items-center justify-center rounded-2xl bg-[#0015ff] py-3 text-sm font-medium text-white shadow-[0_0_24px_-4px_rgba(0,21,255,0.75)] transition-colors hover:bg-[#0004ff]"
+            className="mt-2.5 flex w-full items-center justify-center rounded-2xl bg-[#0015ff] py-3 text-sm font-medium text-white  transition-colors hover:bg-[#0004ff]"
           >
             Join Waitlist
-          </a>
+          </Link>
         </div>
       )}
     </header>

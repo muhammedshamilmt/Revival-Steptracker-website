@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { NewsletterForm } from "@/components/NewsletterForm";
 
 const NAV_LINKS = [
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Features", href: "/#features" },
+  { label: "Features", href: "/features" },
   { label: "Inside App", href: "/#screens" },
   { label: "Testimonials", href: "/#testimonials" },
   { label: "FAQ", href: "/#faq" },
@@ -15,6 +16,7 @@ const NAV_LINKS = [
 const COMPANY_LINKS = [
   { label: "About", href: "/#about" },
   { label: "Community", href: "/#community" },
+  { label: "Contact", href: "/contact" },
   { label: "Terms and Conditions", href: "/terms" },
   { label: "Privacy Policy", href: "/privacy" },
   { label: "Return & Refund Policy", href: "/return-policy" },
@@ -153,12 +155,12 @@ export function FooterSection() {
               <ul className="mt-3.5 space-y-2.5 text-sm text-zinc-200">
                 {NAV_LINKS.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
                       className="transition-colors hover:text-white"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>
@@ -169,12 +171,12 @@ export function FooterSection() {
               <ul className="mt-3.5 space-y-2.5 text-sm text-zinc-200">
                 {COMPANY_LINKS.map((link) => (
                   <li key={link.label}>
-                    <a
+                    <Link
                       href={link.href}
                       className="transition-colors hover:text-white"
                     >
                       {link.label}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

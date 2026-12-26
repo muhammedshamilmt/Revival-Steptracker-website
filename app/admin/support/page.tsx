@@ -22,6 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { CustomSelect } from "@/components/admin/shared/CustomSelect";
 import { DEMO_TICKETS, type SupportTicket } from "@/lib/admin-demo-data";
 import {
   SUPPORT_ARTICLES,
@@ -125,11 +126,12 @@ export default function AdminSupportPage() {
           >
             RevivalStep Docs
           </button>
-          <select
-            aria-label="Jump to documentation topic"
+          <CustomSelect
+            ariaLabel="Jump to documentation topic"
+            size="sm"
+            className="w-[210px]"
             value={showContact ? "__contact__" : selectedArticleId ?? ""}
-            onChange={(e) => {
-              const val = e.target.value;
+            onChange={(val) => {
               if (val === "__contact__") {
                 setShowContact(true);
               } else if (!val) {
@@ -140,16 +142,15 @@ export default function AdminSupportPage() {
                 setShowContact(false);
               }
             }}
-            className="max-w-[210px] rounded-lg bg-[#16161c] px-2.5 py-1 text-xs font-medium text-zinc-200 focus:outline-none"
-          >
-            <option value="">Support Home</option>
-            {SUPPORT_ARTICLES.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.title}
-              </option>
-            ))}
-            <option value="__contact__">Contact Coordinator</option>
-          </select>
+            options={[
+              { value: "", label: "Support Home" },
+              ...SUPPORT_ARTICLES.map((a) => ({
+                value: a.id,
+                label: a.title,
+              })),
+              { value: "__contact__", label: "Contact Coordinator" },
+            ]}
+          />
         </div>
 
         {/* Two-Column DOKS-Style Support & Docs Layout */}
@@ -256,18 +257,18 @@ export default function AdminSupportPage() {
                       <label className="mb-1 block text-xs font-semibold text-zinc-300">
                         Category
                       </label>
-                      <select
+                      <CustomSelect
+                        ariaLabel="Category"
                         value={category}
-                        onChange={(e) => setCategory(e.target.value)}
-                        className="w-full rounded-xl bg-[#14141a] px-3 py-2 text-xs text-white focus:outline-none"
-                      >
-                        <option value="General Question">
-                          General Question
-                        </option>
-                        <option value="Route Privacy">Route Privacy</option>
-                        <option value="Event Check-in">Event Check-in</option>
-                        <option value="Database & MCP">Database &amp; MCP</option>
-                      </select>
+                        onChange={setCategory}
+                        buttonClassName="bg-[#14141a]"
+                        options={[
+                          { value: "General Question", label: "General Question" },
+                          { value: "Route Privacy", label: "Route Privacy" },
+                          { value: "Event Check-in", label: "Event Check-in" },
+                          { value: "Database & MCP", label: "Database & MCP" },
+                        ]}
+                      />
                     </div>
                     <div>
                       <label className="mb-1 block text-xs font-semibold text-zinc-300">

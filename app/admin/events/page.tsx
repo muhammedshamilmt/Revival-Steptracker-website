@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { AdminShell } from "@/components/admin/AdminShell";
 import { AdminModal } from "@/components/admin/shared/AdminModal";
+import { CustomDatePicker } from "@/components/admin/shared/CustomDatePicker";
 import { CustomSelect } from "@/components/admin/shared/CustomSelect";
 
 type EventStatus = "Published" | "Pilot" | "Draft" | "Completed";
@@ -351,14 +352,13 @@ export default function AdminEventsPage() {
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             Export CSV
           </button>
-          <button
-            type="button"
-            onClick={openCreateModal}
+          <Link
+            href="/admin/events/new"
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#1e1e26] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#2a2a36]"
           >
             <Plus className="h-3.5 w-3.5" aria-hidden="true" />
             Create Event
-          </button>
+          </Link>
         </div>
       }
     >
@@ -783,13 +783,14 @@ export default function AdminEventsPage() {
               >
                 Date
               </label>
-              <input
+              <CustomDatePicker
                 id="event-date"
-                type="text"
+                ariaLabel="Event date"
+                format="short"
                 value={dateInput}
-                onChange={(e) => setDateInput(e.target.value)}
-                placeholder="Sat, Jan 17, 2027"
-                className="mt-1.5 w-full rounded-xl bg-[#121217] px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-500 focus:outline-none"
+                onChange={setDateInput}
+                className="mt-1.5"
+                buttonClassName="bg-[#121217]"
               />
             </div>
 
